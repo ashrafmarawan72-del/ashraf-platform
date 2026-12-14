@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المكتبة الرقمية - أ/ أشرف عبد العزيز | مهنة فني سكرتير</title>
@@ -44,6 +43,13 @@ header p{color:#bae6fd;font-weight:bold;font-size:.95rem}
 #admin-box{display:none;background:#fffbeb;border:2px solid var(--a);padding:1.2rem;border-radius:10px;margin-bottom:1.5rem}
 .sync-badge{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:.82rem;font-weight:bold}
 iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8px;background:#fff;margin-top:10px}
+.table-wrap{overflow-x:auto;margin-top:10px}
+.styled-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.styled-table th{background:var(--p);color:#fff;padding:10px 12px;text-align:center;font-size:.95rem}
+.styled-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:.92rem}
+.styled-table tr:nth-child(even){background:#f8fafc}
+.styled-table tr:hover{background:#e0f2fe}
+.code-pill{background:#f1f5f9;border:1px solid #cbd5e1;padding:3px 8px;border-radius:4px;font-family:monospace;font-size:.82rem;direction:ltr;display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -69,7 +75,7 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 </div>
 </div>
 
-<!-- قسم الربط السحابي المباشر بدون تحديث المنصة -->
+<!-- قسم الربط السحابي المباشر -->
 <div style="background:#e0f2fe;padding:1rem;border-radius:8px;border:1px solid #0284c7;margin-bottom:1rem">
 <h4>☁️ الربط المباشر مع Google Sheet (لإضافة الكتب PDF والاختبارات HTML أونلاين دون إعادة رفع المنصة)</h4>
 <p style="font-size:.88rem;color:#334155;margin:5px 0">ضع رابط ملف Google Sheet المنشور بصيغة CSV ليتم جلب الكتب والاختبارات الجديدة تلقائياً للطلاب دون تعديل الكود:</p>
@@ -79,11 +85,52 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 </div>
 </div>
 
+<!-- القسم الجديد: جدول اختبارات جوجل درايف -->
+<div style="background:#fff;padding:1rem;border-radius:8px;border:2px solid var(--s);margin-bottom:1.2rem">
+<h4 style="color:var(--p);margin-bottom:8px">📝 إدارة اختبارات جوجل درايف (تظهر في جدول الطالب حسب صفه الدراسي)</h4>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;align-items:end">
+<div>
+<label style="font-size:.85rem;font-weight:bold">صف الاختبار:</label>
+<select id="gd-grade" class="inp" style="margin:4px 0 0">
+<option value="g1">الصف الأول التجاري</option>
+<option value="g2">الصف الثاني التجاري</option>
+<option value="g3">الصف الثالث التجاري</option>
+</select>
+</div>
+<div>
+<label style="font-size:.85rem;font-weight:bold">اسم الاختبار:</label>
+<input type="text" id="gd-name" class="inp" style="margin:4px 0 0" placeholder="مثال: اختبار جدارة البريد الوارد">
+</div>
+<div>
+<label style="font-size:.85rem;font-weight:bold">كود الاختبار من جوجل درايف (أو الرابط):</label>
+<input type="text" id="gd-code" class="inp" style="margin:4px 0 0" placeholder="ضع كود الملف أو رابط جوجل درايف">
+</div>
+<div>
+<button type="button" id="btn-add-gd-exam" class="btn" style="background:var(--ok);padding:10px">➕ إضافة الاختبار للجدول</button>
+</div>
+</div>
+
+<div class="table-wrap">
+<table class="styled-table">
+<thead>
+<tr>
+<th style="width:70px">المسلسل</th>
+<th style="width:180px">صف الاختبار</th>
+<th>اسم الاختبار</th>
+<th>كود الاختبار من جوجل درايف</th>
+<th style="width:80px">حذف</th>
+</tr>
+</thead>
+<tbody id="admin-gd-tbody"></tbody>
+</table>
+</div>
+</div>
+
 <div class="split">
 <div style="background:#fff;padding:1rem;border-radius:8px">
 <h4>1. إضافة كتاب (PDF) أو ملخص أو اختبار (HTML) محلياً</h4>
 <select id="ag" class="inp"><option value="g1">الصف الأول</option><option value="g2">الصف الثاني</option><option value="g3">الصف الثالث</option></select>
-<select id="au" class="inp"></select>
+<select id="au" class="inp"><option value="عام">عام (لكل وحدات الصف)</option></select>
 <select id="atype" class="inp">
 <option value="pdf">كتاب الوحدة الدراسية (PDF)</option>
 <option value="sum">ملخصات ومذكرات</option>
@@ -132,7 +179,7 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 <div class="user-bar">
 <div>👤 الطالب: <strong id="disp-name"></strong> | 🎓 الصف: <strong id="disp-grade"></strong></div>
 <div style="display:flex;gap:8px;align-items:center">
-<span class="sync-badge" id="sync-status">🟢 محدث تلقائياً</span>
+<span class="sync-badge" id="sync-status">🟢 جاهز (وضع محلي)</span>
 <button type="button" id="btn-refresh-cloud" style="background:var(--s);color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.82rem">🔄 تحديث المحتوى</button>
 </div>
 </div>
@@ -167,8 +214,20 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 <!-- قسم قائمة الاختبارات -->
 <div id="t-quiz" class="box">
 <div id="exams-directory">
-<h3 style="margin-bottom:1rem;color:var(--p)">📋 قائمة الاختبارات الإلكترونية المتاحة للصف</h3>
-<p style="font-size:.9rem;color:#64748b;margin-bottom:1rem">اختر الاختبار المطلوب من القائمة أدناه (تُضاف الاختبارات الجديدة تلقائياً دون حذف السابقة):</p>
+<h3 style="margin-bottom:.6rem;color:var(--p)">📋 جدول الاختبارات الإلكترونية المخصصة لصفك الدراسي</h3>
+<p style="font-size:.9rem;color:#64748b;margin-bottom:.8rem">اضغط على زر <strong>"أداء الاختبار"</strong> أمام الاختبار المطلوب لبدء الحل فوراً:</p>
+<div class="table-wrap" style="margin-bottom:1.5rem">
+<table class="styled-table">
+<thead>
+<tr>
+<th style="width:80px">المسلسل</th>
+<th>اسم الاختبار</th>
+<th style="width:170px">أداء الاختبار</th>
+</tr>
+</thead>
+<tbody id="student-gd-tbody"></tbody>
+</table>
+</div>
 <div id="exams-list-container"></div>
 </div>
 
@@ -183,7 +242,7 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 </div>
 <div id="html-exam-wrapper" style="display:none">
 <div style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<span style="font-weight:bold;color:var(--s)">يعرض الآن ملف الاختبار التفاعلي HTML:</span>
+<span style="font-weight:bold;color:var(--s)">يعرض الآن الاختبار الإلكتروني:</span>
 <a id="ext-exam-newtab" href="#" target="_blank" class="btn" style="width:auto;padding:5px 12px;font-size:.85rem">↗️ فتح الاختبار في صفحة مستقلة</a>
 </div>
 <iframe id="ext-exam-frame" class="ext-exam" src=""></iframe>
@@ -207,8 +266,6 @@ iframe.ext-exam{width:100%;height:650px;border:2px solid #cbd5e1;border-radius:8
 <script>
 const PHONE = "201001661731";
 const PASS = "ashraf2026";
-
-// يمكنك وضع رابط Google Sheet CSV الثابت هنا ليعمل لدى جميع الطلاب تلقائياً دون الحاجة لإعادة رفع المنصة
 let DEFAULT_CLOUD_CSV = "";
 
 const curriculumData = {
@@ -217,16 +274,37 @@ g2: {name: "الصف الثاني التجاري", c: ["اللغة العربي�
 g3: {name: "الصف الثالث التجاري", c: ["اللغة العربية","اللغة الإنجليزية","اللغة الفرنسية","التربية الدينية"], v: [{a:"وحدة معالجة الاتصالات الهاتفية",e:""},{a:"وحدة الأمن السيبراني",e:"Cybersecurity"},{a:"وحدة تنظيم المقابلات باللغة العربية",e:""},{a:"وحدة تنظيم الاجتماعات باللغة العربية",e:""},{a:"وحدة تنظيم المقابلات باللغة الإنجليزية",e:"Organizing Interviews in English"},{a:"وحدة تنظيم الاجتماعات باللغة الإنجليزية",e:"Organizing Meetings in English"}]}
 };
 
-let localFiles = [];
+/**EXPORT_DATA_START**/
+let exportedData = {
+csv: "",
+files: [
+{"g":"g1","u":"وحدة معالجة البريد الوارد والصادر باللغة العربية","type":"pdf","title":"كتاب معالجة البريد الوارد و الصادر","link":"https://drive.google.com/file/d/1xzeVSUtwzmyQCc2h9-AJiJ8nh45Jxh4V/view?usp=sharing"},
+{"g":"g2","u":"وحدة الإحصاء","type":"pdf","title":"كتاب الاحصاء للصف الثانى","link":"https://drive.google.com/file/d/1L03lvnev0Ok6xfH_UnQ10tMjfm5otXg7/view?usp=drive_link"},
+{"g":"g1","u":"وحدة معالجة البريد الوارد والصادر باللغة الإنجليزية","type":"pdf","title":"كتاب معالجة البريد الوارد و الصادر","link":"https://drive.google.com/file/d/1Xpg4SjJhMV8goV3bpw4n-xCZMDyFIUzW/view?usp=drive_link"},
+{"g":"g2","u":"وحدة التكنولوجيا المالية","type":"pdf","title":"كتاب التكنولوجيا المالية","link":"https://drive.google.com/file/d/1O1lWQjuxbNRd5k1lCnJMDmqDfidlSm5r/view?usp=drive_link"},
+{"g":"g3","u":"وحدة تنظيم الاجتماعات باللغة العربية","type":"pdf","title":"كتاب تنظيم الاجتماعات باللغة العربية","link":"https://drive.google.com/file/d/1qIBze6bjh3ABoSjpRW38qfkPmZVAn9YB/view?usp=drive_link"},
+{"g":"g3","u":"وحدة تنظيم المقابلات باللغة العربية","type":"pdf","title":"كتاب تنظيم الاجتماعات","link":"https://drive.google.com/file/d/1CyJUhSG79pqMTm5EPab_BWLSv_80vm3O/view?usp=drive_link"},
+{"g":"g3","u":"وحدة تنظيم الاجتماعات باللغة الإنجليزية","type":"pdf","title":"كتاب تنظيم الاجتماعات باللغة الانجليزية","link":"https://drive.google.com/file/d/1uvEO3GAMrheojGXFYmwBNU1nmY9-wzLn/view?usp=drive_link"},
+{"g":"g1","u":"وحدة القانون","type":"pdf","title":"كتاب مبادئ القانون التجارى","link":"https://drive.google.com/file/d/1CwMqEwxMe4og6L104jXoof6abRKBzUGi/view?usp=drive_link"}
+],
+ques: [
+{"g":"g1","exam":"الاختبار التمهيدي - مبادئ السكرتارية","t":"tf","q":"السكرتير هو همزة الوصل بين الإدارة والجمهور.","o":["صح","خطأ"],"a":"صح"},
+{"g":"g2","exam":"الاختبار التمهيدي - تنظيم المحفوظات","t":"mcq","q":"من طرق تصنيف المحفوظات الأساسية التصنيف:","o":["الهجائي","العشوائي","المختلط"],"a":"الهجائي"},
+{"g":"g3","exam":"الاختبار التمهيدي - الاجتماعات","t":"mcq","q":"The document listing topics for a meeting is:","o":["Agenda","Invoice","Memo"],"a":"Agenda"}
+],
+qas: [
+{"st":"نموذج توضيحي","g":"الصف الأول","q":"ما الفرق بين البريد الوارد والصادر؟","ans":"البريد الوارد هو الرسائل التي تصل للمنشأة من الخارج، أما الصادر فهو الرسائل التي ترسلها المنشأة للجهات الخارجية."}
+],
+gdExams: []
+};
+/**EXPORT_DATA_END**/
+
+DEFAULT_CLOUD_CSV = exportedData.csv || "";
+let localFiles = exportedData.files || [];
 let cloudFiles = [];
-let quesList = [
-{g:"g1",exam:"الاختبار التمهيدي - مبادئ السكرتارية",t:"tf",q:"السكرتير هو همزة الوصل بين الإدارة والجمهور.",o:["صح","خطأ"],a:"صح"},
-{g:"g2",exam:"الاختبار التمهيدي - تنظيم المحفوظات",t:"mcq",q:"من طرق تصنيف المحفوظات الأساسية التصنيف:",o:["الهجائي","العشوائي","المختلط"],a:"الهجائي"},
-{g:"g3",exam:"الاختبار التمهيدي - الاجتماعات",t:"mcq",q:"The document listing topics for a meeting is:",o:["Agenda","Invoice","Memo"],a:"Agenda"}
-];
-let qaList = [
-{st:"نموذج توضيحي",g:"الصف الأول",q:"ما الفرق بين البريد الوارد والصادر؟",ans:"البريد الوارد هو الرسائل التي تصل للمنشأة من الخارج، أما الصادر فهو الرسائل التي ترسلها المنشأة للجهات الخارجية."}
-];
+let quesList = exportedData.ques || [];
+let qaList = exportedData.qas || [];
+let gdExamsList = exportedData.gdExams || [];
 
 try {
 const savedCsv = localStorage.getItem('ash_csv_url');
@@ -237,6 +315,8 @@ const qStored = localStorage.getItem('ash_ques');
 if (qStored) quesList = JSON.parse(qStored);
 const qaStored = localStorage.getItem('ash_qas');
 if (qaStored) qaList = JSON.parse(qaStored);
+const gdStored = localStorage.getItem('ash_gd_exams');
+if (gdStored) gdExamsList = JSON.parse(gdStored);
 } catch (e) {}
 
 let currentUser = {name:"", grade:""};
@@ -246,15 +326,33 @@ let selectedBuiltinExam = "";
 function makeEl(tag, cls, txt) {
 const el = document.createElement(tag);
 if (cls) el.className = cls;
-if (txt) el.textContent = txt;
+if (txt !== undefined && txt !== null) el.textContent = txt;
 return el;
+}
+
+// تحويل كود جوجل درايف أو رابطه إلى رابط عرض مباشر
+function resolveDriveUrl(codeOrUrl) {
+const val = (codeOrUrl || "").trim();
+if (!val) return "";
+if (val.startsWith("http://") || val.startsWith("https://")) {
+const m = val.match(/\/d\/([a-zA-Z0-9_-]+)/);
+if (m && m[1]) return "https://drive.google.com/file/d/" + m[1] + "/preview";
+return val;
+}
+return "https://drive.google.com/file/d/" + val + "/preview";
+}
+
+function resolveDriveOpenUrl(codeOrUrl) {
+const val = (codeOrUrl || "").trim();
+if (!val) return "";
+if (val.startsWith("http://") || val.startsWith("https://")) return val;
+return "https://drive.google.com/file/d/" + val + "/view";
 }
 
 function getAllFiles() {
 return [...cloudFiles, ...localFiles];
 }
 
-// جلب البيانات من Google Sheet CSV بدون تحديث المنصة
 async function syncFromCloud() {
 const badge = document.getElementById('sync-status');
 if (!DEFAULT_CLOUD_CSV) {
@@ -267,7 +365,6 @@ const res = await fetch(DEFAULT_CLOUD_CSV + "&t=" + Date.now());
 const text = await res.text();
 const rows = text.split(/\r?\n/).filter(r => r.trim() !== "");
 const parsed = [];
-// الأعمدة المتوقعة في Google Sheet: الصف (g1/g2/g3) | الوحدة | النوع (pdf/sum/exam_html) | العنوان | الرابط
 for (let i = 1; i < rows.length; i++) {
 const cols = rows[i].split(',');
 if (cols.length >= 5) {
@@ -283,7 +380,7 @@ link: cols[4].trim()
 cloudFiles = parsed;
 badge.textContent = "☁️ محدث من جوجل (" + cloudFiles.length + " ملف/اختبار)";
 if (currentUser.grade) {
-pickUnit(activeUnit, null);
+if (activeUnit) pickUnit(activeUnit, null);
 renderExamsDirectory();
 }
 } catch (err) {
@@ -327,113 +424,146 @@ function loadUnits() {
 const cl = document.getElementById('cult-list');
 const vl = document.getElementById('voc-list');
 cl.innerHTML = ''; vl.innerHTML = '';
-curriculumData[currentUser.grade].c.forEach((u, i) => {
-const b = makeEl('button', 'u-btn' + (i === 0 ? ' sel' : ''), u);
+const data = curriculumData[currentUser.grade];
+data.c.forEach((u, idx) => {
+const b = makeEl('button', 'u-btn', '📘 ' + u);
 b.type = 'button';
 b.onclick = function() { pickUnit(u, b); };
 cl.appendChild(b);
-if (i === 0) activeUnit = u;
+if (idx === 0) pickUnit(u, b);
 });
-curriculumData[currentUser.grade].v.forEach(u => {
-const b = makeEl('button', 'u-btn', u.a);
+data.v.forEach(u => {
+const b = makeEl('button', 'u-btn');
 b.type = 'button';
+b.appendChild(document.createTextNode('💼 ' + u.a));
 if (u.e) b.appendChild(makeEl('span', 'en', u.e));
 b.onclick = function() { pickUnit(u.a, b); };
 vl.appendChild(b);
 });
-pickUnit(activeUnit, cl.firstChild);
 }
 
-function pickUnit(u, el) {
-activeUnit = u;
-if (el) {
-document.querySelectorAll('.u-btn').forEach(b => b.classList.remove('sel'));
-el.classList.add('sel');
+function pickUnit(unitName, btnEl) {
+activeUnit = unitName;
+document.getElementById('cur-unit').textContent = unitName;
+if (btnEl) {
+document.querySelectorAll('.u-btn').forEach(x => x.classList.remove('sel'));
+btnEl.classList.add('sel');
 }
-document.getElementById('cur-unit').textContent = u;
-const pl = document.getElementById('pdf-list');
-const sl = document.getElementById('sum-list');
-pl.innerHTML = ''; sl.innerHTML = '';
+const pdfBox = document.getElementById('pdf-list');
+const sumBox = document.getElementById('sum-list');
+pdfBox.innerHTML = ''; sumBox.innerHTML = '';
+const files = getAllFiles().filter(f => f.g === currentUser.grade && (f.u === unitName || f.u === 'عام'));
+const pdfs = files.filter(f => f.type === 'pdf');
+const sums = files.filter(f => f.type === 'sum');
 
-const all = getAllFiles();
-const matched = all.filter(f => f.g === currentUser.grade && (f.u === u || f.u === "عام"));
-matched.forEach(f => {
-if (f.type === 'pdf' || f.type === 'sum') {
-const card = makeEl('div', 'card');
-card.appendChild(makeEl('strong', '', f.title));
-const link = makeEl('a', 'btn', f.type === 'pdf' ? '📕 تحميل كتاب PDF' : '📝 فتح الملخص');
-link.href = f.link; link.target = '_blank'; link.style.marginTop = '8px';
-if (f.type === 'pdf') link.style.background = 'var(--err)';
-card.appendChild(link);
-if (f.type === 'pdf') pl.appendChild(card); else sl.appendChild(card);
-}
+if (!pdfs.length) pdfBox.innerHTML = 'لا توجد كتب مضافة لهذه الوحدة حالياً.';
+pdfs.forEach(f => {
+const c = makeEl('div', 'card');
+c.appendChild(makeEl('h5', '', '📕 ' + f.title));
+const a = makeEl('a', 'btn', '📥 فتح / تحميل الكتاب');
+a.href = f.link; a.target = '_blank'; a.style.marginTop = '8px';
+c.appendChild(a);
+pdfBox.appendChild(c);
 });
-if (!pl.hasChildNodes()) pl.appendChild(makeEl('p', '', 'لم يتم رفع كتاب PDF لهذه الوحدة بعد.'));
-if (!sl.hasChildNodes()) sl.appendChild(makeEl('p', '', 'لا توجد ملخصات مضافة لهذه الوحدة بعد.'));
+
+if (!sums.length) sumBox.innerHTML = 'لا توجد ملخصات مضافة لهذه الوحدة حالياً.';
+sums.forEach(f => {
+const c = makeEl('div', 'card');
+c.appendChild(makeEl('h5', '', '📝 ' + f.title));
+const a = makeEl('a', 'btn', '📥 فتح / تحميل الملخص');
+a.href = f.link; a.target = '_blank'; a.style.marginTop = '8px'; a.style.background = 'var(--ok)';
+c.appendChild(a);
+sumBox.appendChild(c);
+});
 }
 
-// عرض قائمة جميع الاختبارات (المدمجة + ملفات HTML الخارجية) دون حذف السابق
+// عرض جدول اختبارات جوجل درايف في صفحة الطالب + باقي الاختبارات
 function renderExamsDirectory() {
-const container = document.getElementById('exams-list-container');
-container.innerHTML = '';
 document.getElementById('exams-directory').style.display = 'block';
 document.getElementById('active-exam-view').style.display = 'none';
 
-const all = getAllFiles();
-const htmlExams = all.filter(f => f.g === currentUser.grade && f.type === 'exam_html');
+const stTbody = document.getElementById('student-gd-tbody');
+stTbody.innerHTML = '';
+const gradeGdExams = gdExamsList.filter(ex => ex.g === currentUser.grade);
+
+if (gradeGdExams.length === 0) {
+const tr = makeEl('tr');
+const td = makeEl('td', '', 'لا توجد اختبارات جوجل درايف مضافة لهذا الصف حتى الآن.');
+td.colSpan = 3;
+td.style.color = '#64748b';
+tr.appendChild(td);
+stTbody.appendChild(tr);
+} else {
+gradeGdExams.forEach((ex, index) => {
+const tr = makeEl('tr');
+const tdNum = makeEl('td', '', String(index + 1));
+tdNum.style.fontWeight = 'bold';
+const tdName = makeEl('td', '', ex.name);
+tdName.style.fontWeight = 'bold';
+tdName.style.color = 'var(--p)';
+
+const tdAct = makeEl('td');
+const btnStart = makeEl('button', 'btn', '📝 أداء الاختبار');
+btnStart.type = 'button';
+btnStart.style.padding = '6px 12px';
+btnStart.style.fontSize = '.9rem';
+btnStart.style.background = 'var(--ok)';
+btnStart.onclick = function() {
+openHtmlExam(ex.name, resolveDriveUrl(ex.code), resolveDriveOpenUrl(ex.code));
+};
+tdAct.appendChild(btnStart);
+
+tr.appendChild(tdNum);
+tr.appendChild(tdName);
+tr.appendChild(tdAct);
+stTbody.appendChild(tr);
+});
+}
+
+const container = document.getElementById('exams-list-container');
+container.innerHTML = '';
 const builtinNames = [...new Set(quesList.filter(q => q.g === currentUser.grade).map(q => q.exam || "اختبار عام"))];
+const htmlExams = getAllFiles().filter(f => f.g === currentUser.grade && f.type === 'exam_html');
 
-if (htmlExams.length === 0 && builtinNames.length === 0) {
-container.appendChild(makeEl('p', '', 'لا توجد اختبارات مضافة لهذا الصف حالياً.'));
-return;
+if (builtinNames.length > 0 || htmlExams.length > 0) {
+const subH = makeEl('h4', '', '📌 اختبارات إضافية وتفاعلية:');
+subH.style.margin = '1rem 0 .8rem';
+subH.style.color = 'var(--s)';
+container.appendChild(subH);
 }
 
-// 1. الاختبارات المرفوعة بصيغة HTML
-htmlExams.forEach((ex, idx) => {
-const row = makeEl('div', 'exam-card');
-const info = makeEl('div');
-info.appendChild(makeEl('h4', '', '📝 ' + ex.title));
-info.appendChild(makeEl('small', '', 'الوحدة: ' + ex.u + ' | نوع الاختبار: تفاعلي HTML'));
-const btn = makeEl('button', 'btn', '▶️ بدء الاختبار');
-btn.type = 'button';
-btn.style.width = 'auto';
-btn.style.padding = '8px 18px';
-btn.onclick = function() { openHtmlExam(ex); };
-row.appendChild(info);
-row.appendChild(btn);
-container.appendChild(row);
-});
-
-// 2. الاختبارات المدمجة بالمنصة
 builtinNames.forEach(exName => {
-const row = makeEl('div', 'exam-card');
-row.style.borderRightColor = 'var(--a)';
-const info = makeEl('div');
-info.appendChild(makeEl('h4', '', '⏱️ ' + exName));
-info.appendChild(makeEl('small', '', 'اختبار مدمج بالمنصة مع تصحيح فوري وإرسال للواتساب'));
-const btn = makeEl('button', 'btn', '▶️ بدء الاختبار');
-btn.type = 'button';
-btn.style.width = 'auto';
-btn.style.padding = '8px 18px';
-btn.style.background = 'var(--a)';
-btn.onclick = function() { openBuiltinExam(exName); };
-row.appendChild(info);
-row.appendChild(btn);
-container.appendChild(row);
+const card = makeEl('div', 'exam-card');
+card.appendChild(makeEl('strong', '', '⏱️ ' + exName));
+const btn = makeEl('button', 'btn', 'بدء الاختبار');
+btn.type = 'button'; btn.style.width = 'auto'; btn.style.padding = '6px 16px';
+btn.onclick = function() { startBuiltinQuiz(exName); };
+card.appendChild(btn);
+container.appendChild(card);
+});
+
+htmlExams.forEach(ex => {
+const card = makeEl('div', 'exam-card');
+card.appendChild(makeEl('strong', '', '🌐 ' + ex.title));
+const btn = makeEl('button', 'btn', 'فتح الاختبار');
+btn.type = 'button'; btn.style.width = 'auto'; btn.style.padding = '6px 16px'; btn.style.background = 'var(--a)';
+btn.onclick = function() { openHtmlExam(ex.title, ex.link, ex.link); };
+card.appendChild(btn);
+container.appendChild(card);
 });
 }
 
-function openHtmlExam(ex) {
+function openHtmlExam(title, embedUrl, openUrl) {
 document.getElementById('exams-directory').style.display = 'none';
 document.getElementById('active-exam-view').style.display = 'block';
 document.getElementById('builtin-quiz-wrapper').style.display = 'none';
 document.getElementById('html-exam-wrapper').style.display = 'block';
-document.getElementById('running-exam-title').textContent = ex.title;
-document.getElementById('ext-exam-frame').src = ex.link;
-document.getElementById('ext-exam-newtab').href = ex.link;
+document.getElementById('running-exam-title').textContent = title;
+document.getElementById('ext-exam-frame').src = embedUrl;
+document.getElementById('ext-exam-newtab').href = openUrl || embedUrl;
 }
 
-function openBuiltinExam(exName) {
+function startBuiltinQuiz(exName) {
 selectedBuiltinExam = exName;
 document.getElementById('exams-directory').style.display = 'none';
 document.getElementById('active-exam-view').style.display = 'block';
@@ -513,12 +643,75 @@ b.appendChild(card);
 });
 }
 
-// لوحة المعلم
+// لوحة المعلم: إدارة جدول اختبارات جوجل درايف
+function renderAdminGdTable() {
+const tbody = document.getElementById('admin-gd-tbody');
+tbody.innerHTML = '';
+if (gdExamsList.length === 0) {
+const tr = makeEl('tr');
+const td = makeEl('td', '', 'لم يتم إضافة أي اختبارات في الجدول بعد.');
+td.colSpan = 5;
+td.style.color = '#64748b';
+tr.appendChild(td);
+tbody.appendChild(tr);
+return;
+}
+gdExamsList.forEach((item, idx) => {
+const tr = makeEl('tr');
+tr.appendChild(makeEl('td', '', String(idx + 1)));
+tr.appendChild(makeEl('td', '', curriculumData[item.g] ? curriculumData[item.g].name : item.g));
+const tdName = makeEl('td', '', item.name);
+tdName.style.fontWeight = 'bold';
+tr.appendChild(tdName);
+
+const tdCode = makeEl('td');
+const spanCode = makeEl('span', 'code-pill', item.code);
+spanCode.title = item.code;
+tdCode.appendChild(spanCode);
+tr.appendChild(tdCode);
+
+const tdDel = makeEl('td');
+const btnDel = makeEl('button', '', '🗑️ حذف');
+btnDel.type = 'button';
+btnDel.style.cssText = 'background:var(--err);color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:.8rem';
+btnDel.onclick = function() {
+if (confirm("هل تريد حذف هذا الاختبار من الجدول؟")) {
+gdExamsList.splice(idx, 1);
+localStorage.setItem('ash_gd_exams', JSON.stringify(gdExamsList));
+renderAdminGdTable();
+if (currentUser.grade) renderExamsDirectory();
+}
+};
+tdDel.appendChild(btnDel);
+tr.appendChild(tdDel);
+tbody.appendChild(tr);
+});
+}
+
+document.getElementById('btn-add-gd-exam').onclick = function() {
+const g = document.getElementById('gd-grade').value;
+const name = document.getElementById('gd-name').value.trim();
+const code = document.getElementById('gd-code').value.trim();
+if (!name || !code) {
+alert("يرجى كتابة اسم الاختبار وكود/رابط الاختبار من جوجل درايف!");
+return;
+}
+gdExamsList.push({g: g, name: name, code: code});
+localStorage.setItem('ash_gd_exams', JSON.stringify(gdExamsList));
+document.getElementById('gd-name').value = '';
+document.getElementById('gd-code').value = '';
+renderAdminGdTable();
+if (currentUser.grade) renderExamsDirectory();
+alert("تمت إضافة الاختبار بنجاح إلى الجدول وتوجيهه لـ " + curriculumData[g].name + "!");
+};
+
 document.getElementById('btn-admin-login').onclick = function() {
 if (prompt("أدخل كلمة مرور المعلم:") === PASS) {
 document.getElementById('admin-box').style.display = 'block';
 document.getElementById('sheet-url').value = DEFAULT_CLOUD_CSV;
-fillAdminUnits(); renderAdminQA();
+fillAdminUnits();
+renderAdminQA();
+renderAdminGdTable();
 }
 };
 document.getElementById('btn-close-admin').onclick = function() { document.getElementById('admin-box').style.display = 'none'; };
@@ -577,14 +770,26 @@ row.appendChild(inp); row.appendChild(btn); d.appendChild(row);
 }
 
 document.getElementById('btn-export').onclick = function() {
-let html = document.documentElement.outerHTML;
-const inj = 'DEFAULT_CLOUD_CSV=' + JSON.stringify(DEFAULT_CLOUD_CSV) + ';localStorage.setItem("ash_files",' + JSON.stringify(JSON.stringify(localFiles)) + ');localStorage.setItem("ash_ques",' + JSON.stringify(JSON.stringify(quesList)) + ');localStorage.setItem("ash_qas",' + JSON.stringify(JSON.stringify(qaList)) + ');';
-html = html.replace('let localFiles = [];', inj + '\nlet localFiles = [];');
+const adminWasOpen = document.getElementById('admin-box').style.display === 'block';
+document.getElementById('admin-box').style.display = 'none';
+let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+if (adminWasOpen) document.getElementById('admin-box').style.display = 'block';
+
+const newDataObj = {
+csv: DEFAULT_CLOUD_CSV,
+files: localFiles,
+ques: quesList,
+qas: qaList,
+gdExams: gdExamsList
+};
+const replacement = "/**EXPORT_DATA_START**/\nlet exportedData = " + JSON.stringify(newDataObj) + ";\n/**EXPORT_DATA_END**/";
+html = html.replace(/\/\*\*EXPORT_DATA_START\*\*\/[\s\S]*?\/\*\*EXPORT_DATA_END\*\*\//, replacement);
+
 const a = document.createElement('a');
 a.href = URL.createObjectURL(new Blob([html], {type: 'text/html;charset=utf-8'}));
-a.download = 'المكتبة_الرقمية_أشرف_عبدالعزيز.html';
+a.download = 'index.html';
 a.click();
 };
 </script>
-</body>
-</html>
+
+</body></html>
