@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومة الاختبارات الإلكترونية - أ. أشرف عبد العزيز</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { margin: 0; padding: 12px; background: linear-gradient(135deg, #1d3557, #2a9d8f); min-height: 100vh; color: #222; display: flex; justify-content: center; align-items: flex-start; }
+  .box { background: #fff; width: 100%; max-width: 850px; border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-top: 10px; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .header h1 { margin: 0; color: #1d3557; font-size: 20px; }
+  .header p { margin: 4px 0 0; color: #1e6091; font-weight: bold; font-size: 15px; }
+  .btn { background: #1e6091; color: #fff; border: none; padding: 10px 16px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 4px 2px; transition: 0.2s; }
+  .btn:active { transform: scale(0.98); }
+  .btn-green { background: #2a9d8f; }
+  .btn-red { background: #e63946; }
+  .btn-dark { background: #2b2d42; }
+  .btn-wa { background: #25D366; }
+  .field { width: 100%; padding: 10px; border: 2px solid #ccc; border-radius: 8px; font-size: 15px; margin: 6px 0; background: #fff; }
+  .field:focus { border-color: #1e6091; outline: none; }
+  .card { border: 1px solid #ddd; padding: 14px; border-radius: 10px; margin-bottom: 14px; background: #f8f9fa; }
+  .sec-title { background: #eef4f8; padding: 10px 14px; border-right: 5px solid #1e6091; font-weight: bold; font-size: 16px; margin: 18px 0 12px; color: #1d3557; border-radius: 4px; }
+  .opt-btn { display: block; width: 100%; text-align: right; padding: 12px; margin: 6px 0; border: 2px solid #ddd; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; font-weight: 500; }
+  .opt-btn.selected { background: #d8f3dc; border-color: #2a9d8f; font-weight: bold; color: #1b4332; }
+  .hide { display: none !important; }
+  .ans-correct { background: #d4edda; border: 2px solid #28a745; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .ans-wrong { background: #f8d7da; border: 2px solid #dc3545; color: #721c24; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .badge { display: inline-block; padding: 10px 35px; font-size: 22px; font-weight: bold; border-radius: 30px; color: #fff; margin: 10px 0; }
+  .timer-bar { background: #1d3557; color: #fff; padding: 12px 15px; border-radius: 8px; display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; flex-wrap: wrap; gap: 8px; }
+  .timer-warn { background: #e63946 !important; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } .box { box-shadow: none; margin: 0; width: 100%; max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="header">
+    <div>
+      <h1 id="mainTitle">منظومة الاختبارات الإلكترونية التفاعلية</h1>
+      <p>إعداد وتصميم: أ. أشرف عبد العزيز</p>
+    </div>
+    <button type="button" id="btnTeacherMode" class="btn btn-dark no-print">⚙️ لوحة إعداد المعلم</button>
+  </div>
+
+  <!-- 1. شاشة دخول المعلم -->
+  <div id="viewTeacherAuth" class="card hide">
+    <h3 style="margin-top:0;">دخول لوحة إعداد المعلم</h3>
+    <input type="password" id="teacherPass" class="field" placeholder="أدخل الرقم السري للمعلم (2026)">
+    <div style="margin-top:10px;">
+      <button type="button" id="btnCheckPass" class="btn btn-green">دخول</button>
+      <button type="button" id="btnCancelAuth" class="btn btn-red">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- 2. لوحة تحكم المعلم -->
+  <div id="viewTeacherPanel" class="">
+    <div class="sec-title">⚙️ إعدادات الاختبار الأساسية</div>
+    <div class="card">
+      <label><strong>عنوان الاختبار (يظهر للطلاب):</strong></label>
+      <input type="text" id="cfgTitle" class="field" placeholder="مثال: اختبار الحاسب الآلي - الوحدة الأولى">
+      <label><strong>رقم واتساب المعلم (بالصيغة الدولية بدون +):</strong></label>
+      <input type="text" id="cfgWa" class="field" placeholder="201001661731">
+      <label><strong>مدة الاختبار (بالدقائق):</strong></label>
+      <input type="number" id="cfgMin" class="field" min="1">
+      <label><strong>كود الاختبار (غيّره في كل اختبار جديد ليفتح للطلاب):</strong></label>
+      <input type="text" id="cfgKey" class="field" placeholder="exam_01">
+      <label><strong>تغيير الرقم السري للمعلم:</strong></label>
+      <input type="text" id="cfgPass" class="field" placeholder="2026">
+    </div>
+
+    <div class="sec-title">1. أسئلة الاختيار من متعدد</div>
+    <div id="editMcq"><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 1:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 2:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 3:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 4:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 5:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 6:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 7:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 8:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 9:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>سؤال 10:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب نص السؤال هنا"><div class="grid-2"><input type="text" class="field" placeholder="خيار 1"><input type="text" class="field" placeholder="خيار 2"><input type="text" class="field" placeholder="خيار 3"><input type="text" class="field" placeholder="خيار 4"></div><div class="grid-2"><select class="field"><option value="0">الإجابة الصحيحة: خيار 1</option><option value="1">الإجابة الصحيحة: خيار 2</option><option value="2">الإجابة الصحيحة: خيار 3</option><option value="3">الإجابة الصحيحة: خيار 4</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div></div>
+    <button type="button" class="btn" id="btnAddMcq">+ إضافة سؤال اختيار من متعدد</button>
+
+    <div class="sec-title">2. أسئلة الصح والخطأ</div>
+    <div id="editTf"><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 1:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 2:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 3:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 4:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 5:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 6:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 7:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 8:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 9:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div><div class="card"><div style="display: flex; justify-content: space-between; align-items: center;"><strong>عبارة 10:</strong><button type="button" class="btn btn-red" style="padding: 4px 10px;">حذف</button></div><input type="text" class="field" placeholder="اكتب العبارة هنا"><div class="grid-2"><select class="field"><option value="true">الإجابة: صح</option><option value="false">الإجابة: خطأ</option></select><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div></div>
+    <button type="button" class="btn" id="btnAddTf">+ إضافة سؤال صح وخطأ</button>
+
+    <div class="sec-title">3. سؤال الترتيب (اكتب الجمل بالترتيب الصحيح)</div>
+    <div id="editOrder"><div class="card"><strong>درجة سؤال الترتيب بالكامل:</strong><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"></div></div>
+    <button type="button" class="btn" id="btnAddOrder">+ إضافة جملة للترتيب</button>
+
+    <div class="sec-title">4. سؤال التوصيل</div>
+    <div id="editMatch"><div class="card"><input type="text" class="field" placeholder="العبارة في العمود (أ)"><input type="text" class="field" placeholder="ما يناسبها في العمود (ب)"><div style="display: flex; gap: 8px; align-items: center;"><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"><button type="button" class="btn btn-red">حذف</button></div></div><div class="card"><input type="text" class="field" placeholder="العبارة في العمود (أ)"><input type="text" class="field" placeholder="ما يناسبها في العمود (ب)"><div style="display: flex; gap: 8px; align-items: center;"><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"><button type="button" class="btn btn-red">حذف</button></div></div><div class="card"><input type="text" class="field" placeholder="العبارة في العمود (أ)"><input type="text" class="field" placeholder="ما يناسبها في العمود (ب)"><div style="display: flex; gap: 8px; align-items: center;"><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"><button type="button" class="btn btn-red">حذف</button></div></div><div class="card"><input type="text" class="field" placeholder="العبارة في العمود (أ)"><input type="text" class="field" placeholder="ما يناسبها في العمود (ب)"><div style="display: flex; gap: 8px; align-items: center;"><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"><button type="button" class="btn btn-red">حذف</button></div></div><div class="card"><input type="text" class="field" placeholder="العبارة في العمود (أ)"><input type="text" class="field" placeholder="ما يناسبها في العمود (ب)"><div style="display: flex; gap: 8px; align-items: center;"><input type="number" class="field" placeholder="الدرجة" step="0.5" min="0.5"><button type="button" class="btn btn-red">حذف</button></div></div></div>
+    <button type="button" class="btn" id="btnAddMatch">+ إضافة عنصر توصيل</button>
+
+    <div style="margin-top: 25px; text-align: center; border-top: 2px solid #eee; padding-top: 15px;">
+      <button type="button" id="btnExportStudent" class="btn btn-green" style="font-size: 16px; padding: 14px 22px;">📤 تصدير ملف الاختبار للطلاب ⬇️</button>
+      <button type="button" id="btnExitTeacher" class="btn btn-dark">معاينة كطالب 👁️</button>
+    </div>
+  </div>
+
+  <!-- 3. شاشة القفل -->
+  <div id="viewLocked" class="hide" style="text-align: center; padding: 20px;">
+    <h2 style="color: #e63946;">⚠️ تم أداء هذا الاختبار مسبقاً على هذا الجهاز</h2>
+    <p>لإعادة المحاولة، يرجى إدخال الرقم السري من المعلم:</p>
+    <input type="password" id="unlockPass" class="field" style="max-width: 260px; text-align:center;" placeholder="الرقم السري">
+    <br><button type="button" id="btnUnlock" class="btn">إعادة تفعيل الاختبار</button>
+  </div>
+
+  <!-- 4. شاشة بداية الطالب -->
+  <div id="viewStart" class="hide">
+    <label style="font-weight: bold; font-size: 16px;">اسم الطالب ثلاثياً (مطلوب):</label>
+    <input type="text" id="studentName" class="field" placeholder="اكتب اسمك الثلاثي كاملاً هنا...">
+    <div class="card" style="margin-top: 15px;">
+      <strong>تعليمات هامة قبل البدء:</strong>
+      <ul style="margin-bottom:0; padding-right: 20px;">
+        <li>مدة الاختبار المحددة: <span id="lblDuration">10</span> دقائق.</li>
+        <li>الاختبار يُفتح مرة واحدة فقط على نفس الجهاز.</li>
+        <li>درجة الاجتياز المطلوبة (جدير): <strong>100%</strong>.</li>
+        <li>بعد الانتهاء، اضغط على زر إرسال النتيجة واتساب للمعلم.</li>
+      </ul>
+    </div>
+    <div style="text-align: center; margin-top: 15px;">
+      <button type="button" id="btnStartExam" class="btn btn-green" style="font-size: 18px; padding: 12px 35px;">بدء الاختبار الآن ◀</button>
+    </div>
+  </div>
+
+  <!-- 5. شاشة الأسئلة -->
+  <div id="viewExam" class="hide">
+    <div class="timer-bar" id="timerBox">
+      <span>الطالب: <span id="lblStudent"></span></span>
+      <span>الوقت المتبقي: <span id="lblTimer">10:00</span></span>
+    </div>
+    <div id="examContainer"></div>
+    <div style="text-align: center; margin-top: 25px; border-top: 2px solid #eee; padding-top: 15px;">
+      <button type="button" id="btnFinishExam" class="btn btn-green" style="font-size: 18px; padding: 14px 35px;">إنهاء الاختبار وعرض النتيجة ✔</button>
+    </div>
+  </div>
+
+  <!-- 6. شاشة النتيجة -->
+  <div id="viewResult" class="hide">
+    <div style="text-align: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+      <h2 style="margin-top:0; color:#1d3557;">تقرير نتيجة الطالب - أ. أشرف عبد العزيز</h2>
+      <p style="font-size: 18px;">اسم الطالب: <strong id="resName"></strong></p>
+      <p style="font-size: 18px;">الدرجة النهائية: <strong id="resScore"></strong></p>
+      <div id="resBadge" class="badge"></div>
+      <div class="no-print" style="margin-top: 15px;">
+        <button type="button" id="btnManualWa" class="btn btn-wa" style="font-size: 17px; padding: 12px 24px;">إرسال النتيجة واتساب للمعلم 📱</button>
+        <button type="button" id="btnPrintPdf" class="btn">حفظ التقرير PDF / طباعة 🖨️</button>
+      </div>
+    </div>
+    <h3>نموذج الإجابة التفصيلي:</h3>
+    <div id="detailedReview"></div>
+  </div>
+</div>
+
+<!-- بيانات الاختبار -->
+<script id="examPayload" type="text/plain">eyJpc1N0dWRlbnRWZXJzaW9uIjp0cnVlLCJ0aXRsZSI6ItmF2YbYuNmI2YXYqSDYp9mE2KfYrtiq2KjYp9ix2KfYqiDYp9mE2KXZhNmD2KrYsdmI2YbZitipINin2YTYqtmB2KfYudmE2YrYqSIsIndhIjoiMjAxMDAxNjYxNzMxIiwicGFzcyI6IjIwMjYiLCJtaW51dGVzIjoxMCwia2V5IjoiZXhhbV9hc2hyYWZfMDIiLCJtY3EiOlt7InEiOiLZiti52YbZiSDYqtiy2YjZitivINin2YTZiNi42KfYptmBINin2YTZhdmD2KrYqNmK2Kkg2KjYp9mE2YXZiNi42YHZitmGINin2YTZhdik2YfZhNmK2YYg2YjYp9mE2YXYr9ix2KjZitmGINi52YTZiSAg2KfYr9in2KEg2KfZhNin2LnZhdin2YQg2KfZhNmF2YPYqtio2YrYqSAgIiwib3B0cyI6WyLYp9mE2LHZgtin2KjYqSIsItin2YTYqtmI2LjZitmBIiwi2KfZhNiq2YbYuNmK2YUiLCLYp9mE2KrYrti32YrYtyJdLCJhbnMiOjEsInB0cyI6Mn0seyJxIjoi2YrYudmG2Ykg2KrYrdmB2YrYsiDYp9mE2YXZiNi42YHZitmGINmE2YTYudmF2YQg2KfZhNmF2YPYqtio2Ykg2YjYpdix2LTYp9iv2YfZhSDZiNiq2K3Ys9mK2YYg2YLZhtmI2KfYqiDYp9mE2KfYqti12KfZhCDYqNmK2YbZh9mFIiwib3B0cyI6WyLYp9mE2KrZiNis2YrYqSDZiCDYp9mE2KfYtNix2KfZgSAiLCLYp9mE2KrZhti42YrZhSIsItin2YTYsdmC2KfYqNipIiwi2KfZhNiq2K7Yt9mK2LciXSwiYW5zIjowLCJwdHMiOjF9LHsicSI6Itiq2LnZhtmJINmC2YrYp9izINin2YTYp9iv2Kcg2KfZhNmB2LnZhNmJINmE2KPZhNi52YXYp9mEINin2YTZhdmD2KrYqNmK2Kkg2YjZhdmC2KfYsdmG2KrZh9inINio2KfZhNin2K/Yp9ihINin2YTZhdiz2KrZh9iv2YEg2Ygg2YjYqtmC2YrZitmFINin2YTZhtiq2KfYptisINmI2KrYtdit2YrYrSDYp9in2YTZhtit2LHYp9mB2KfYqiIsIm9wdHMiOlsi2KfZhNiq2K7Yt9mK2LciLCLYp9mE2KrZiNis2YrYqSDZiCDYp9mE2KfYtNix2KfZgSIsItin2YTYqtmG2LjZitmFIiwi2KfZhNix2YLYp9io2KkgIl0sImFucyI6MywicHRzIjoxfSx7InEiOiLZiti52YbZiSDYqtit2K/ZitivINij2YbYtNi32Kkg2KfZhNin2LnZhdin2YQg2KfZhNmF2YPYqtio2YrYqSDZiNiq2K3Yr9mK2K8g2KfZhNmF2YfYp9mFINmI2KfZhNiz2YTYt9ipINmI2KfZhNmF2LPYpNmI2YTZitipINin2YTZhNin2LLZhdipINmE2KfZhtis2KfYsiAg2YfYsNmHINin2YTYp9i52YXYp9mEINio2YPZgdin2KHYqSDZiNmB2KfYudmE2YrYqSIsIm9wdHMiOlsi2KfZhNiq2YbYuNmK2YUiLCLYp9mE2KrYrti32YrYtyIsItin2YTYqtmI2KzZitipICIsItin2YTYsdmC2KfYqNipIl0sImFucyI6MCwicHRzIjoxfSx7InEiOiLZiti52YbZiSDYqtit2K/ZitivINij2YfYr9in2YEg2KfZhNin2K/Yp9ix2Kkg2KfZhNmF2YPYqtio2YrYqSDZiNiq2YLYsdmK2LEg2KPZgdi22YQg2KfZhNiz2KjZhCDZhNin2YbYrNin2LLZh9inIiwib3B0cyI6WyLYp9mE2LPZhNi32KkiLCLYp9mE2KrYrti32YrYtyIsItin2YTYudmF2YQiLCLYp9mE2YXYs9im2YjZhNmK2KkiXSwiYW5zIjoxLCJwdHMiOjF9LHsicSI6ItmK2KrZhSDYrtiq2YUg2KfZhNix2LPYp9im2YQg2KfZhNmI2KfYsdiv2Kkg2YXZhiDYrNmH2KkgIiwib3B0cyI6WyLYp9mE2YrZhdmK2YYg2KfZhNiz2YHZhNmK2KkiLCLYp9mE2YrYs9in2LEg2KfZhNiz2YHZhNmK2KkiLCLYp9mE2YrZhdmK2YYg2KfZhNi52YTZiNmK2KkiLCLYp9mE2YrYs9in2LEg2KfZhNi52YTZiNmK2KkiXSwiYW5zIjoxLCJwdHMiOjF9LHsicSI6Itin2YTYqNix2YrYryDYp9mE2LXYp9iv2LEg2YrZg9mI2YYg2LHYr9inINi52YTZiSDYsdiz2KfZhNipIiwib3B0cyI6WyLYtdin2K/YsdipICIsItmI2KfYsdiv2KkiLCLZiNin2LHYr9ipINmIINi32YTYqCDZhdi52YTZiNmF2KkiLCLYt9mE2Kgg2YXYudmE2YjZhdipIl0sImFucyI6MSwicHRzIjoxfSx7InEiOiIuLi4uINiq2LXZhtmBINin2YTZhdix2KfYs9mE2KfYqiAgLi4uLi4uLi4uLi4uLi4uICAg2KfZhNmJINix2LPYp9im2YQg2KjYsdmK2K8g2Ygg2LHYs9in2KbZhCDZgdin2YPYsyDZiCDYqNix2YrYryDYp9mE2YPYqtix2YjZhtmJIiwib3B0cyI6WyLYp9mE2YjYp9ix2K/YqSAiLCLYp9mE2LXYp9iv2LHYqSIsItin2YTZiNin2LHYr9ipINmIINin2YTYtdin2K/YsdipIiwi2YTYpyDYtNmJINmF2YXYpyDYs9io2YIiXSwiYW5zIjoyLCJwdHMiOjF9LHsicSI6ItmK2KrZhSDYrtiq2YUg2KfZhNix2LPYp9mE2Kkg2YXZhiDYrNmH2Kkg2KfZhNmK2LPYp9ixINin2YTYudmE2YjZitipINil2LDYpyDZg9in2YbYqiIsIm9wdHMiOlsi2LXYp9iv2LHYqSAiLCLZiNin2LHYr9ipICIsIti12KfYr9ix2Kkg2Ygg2LnZhNmI2YrYqSAiLCLZhNinINi02Ykg2YXZhdinINiz2KjZgiJdLCJhbnMiOjAsInB0cyI6MX0seyJxIjoi2YrYqtmFINi52LHYtiDYp9mE2KjYsdmK2K8g2KfZhNmI2KfYsdivINi52YTZiSDYrNmH2KnYp9mE2KfYrtiq2LXYp9i1Iiwib3B0cyI6WyLZhNmE2LHYryIsItmE2YTYrdmB2LgiLCLZhNmE2LHYryDZiCDYp9mE2K3Zgdi4Iiwi2YTZhNmF2KrYp9io2LnYqSAiXSwiYW5zIjoyLCJwdHMiOjF9XSwidGYiOlt7InEiOiIg2KfZhNmF2YPYqtioINmH2Ygg2KfZhNmF2YPYp9mGINin2YTYsNmJINmK2KrZhSDZgdmK2Ycg2KrZhtmB2YrYsCDYp9ij2YTYudmF2KfZhCDYp9mE2YXZg9iq2KjZitipLiIsImFucyI6dHJ1ZSwicHRzIjoxfSx7InEiOiLZhdiv2YrYsSDYp9mE2YXZg9iq2Kgg2YfZiCDYp9mE2LTYrti1INin2YTZhdiz2KTZiNmEINi52YYg2KXYr9in2LHYqSDZg9in2YHYqSDYp9mE2KfZhti02LfYqSDYp9mE2YXZg9iq2KjZitipLiIsImFucyI6dHJ1ZSwicHRzIjoxfSx7InEiOiLYp9mE2KfYr9in2LHYqSDYp9mE2YXZg9iq2KjZitipINmH2Yog2KXYr9in2LHYqSDZg9in2YHYqSDYp9mE2KfYudmF2KfZhCDYp9mE2YXZg9iq2KjZitipINmF2YYg2KPYrNmEINiq2K3ZgtmK2YIg2KPZh9iv2KfZgSDYp9mE2YXZhti42YXYqS4iLCJhbnMiOmZhbHNlLCJwdHMiOjF9LHsicSI6ItmF2YYg2YXYstin2YrYpyDYp9mE2YXZg9iq2Kgg2KfZhNmF2YHYqtmI2K0g2KrZiNmB2YrYsSDYp9mE2LPYsdmK2KkiLCJhbnMiOmZhbHNlLCJwdHMiOjF9LHsicSI6Itiq2YXYp9ix2LMg2KfZhNin2LnZhdin2YQg2KfZhNmF2YPYqtio2YrYqSDZhdmGINiu2YTYp9mEINin2YTZhdmD2KrYqCDYp9mE2YXZgdiq2YjYrSDZiCDYp9mE2YXZg9iq2Kgg2KfZhNiu2KfYtSIsImFucyI6dHJ1ZSwicHRzIjoxfSx7InEiOiLZhdmGINin2YTZgtmI2KfYudivINin2YTZhdmI2LbZiNi52YrYqSDZhNmD2KrYp9io2Kkg2KfZhNmF2LHYp9iz2YTYp9iqINin2YTYp9mK2KzYp9iyICIsImFucyI6dHJ1ZSwicHRzIjoxfSx7InEiOiIgINmK2LPYqtiu2K/ZhSDYp9mE2YjYsdmCINmI2LLZhiA3MCDYrNix2KfZhSDZgdmJINi32KjYp9i52Kkg2KfZhNix2LPYp9im2YQg2YTZhNin2K/Yp9ix2KfYqiDYp9mE2K/Yp9iu2YTZitipINmE2YTZhdmG2LjZhdipIiwiYW5zIjp0cnVlLCJwdHMiOjF9LHsicSI6ItmB2Yog2KfZhNix2LPYp9im2YQg2KfZhNin2K/Yp9ix2YrYqSDZiti12KfYuiDYp9mE2YXYsdiz2YQg2KfZhNmK2Kkg2KjYp9mE2YXYs9mF2Ykg2KfZhNmI2LjZitmB2YkgIiwiYW5zIjp0cnVlLCJwdHMiOjF9LHsicSI6Itiq2YbZgtiz2YUg2KfZhNmF2LHYp9iz2YTYp9iqINin2YTYp9iv2KfYsdmK2Kkg2KXZhNmJOtix2LPYp9im2YQgOtin2LPYqtmB2LPYp9ixIC3Yqtiz2LnZitixICAt2KfYs9iq2YHYs9in2LEgICIsImFucyI6ZmFsc2UsInB0cyI6MX0seyJxIjoi2LHYs9in2YTYqSDYp9mE2LfZhNioINmK2LHYs9mE2YfYpyDYp9mE2YXYtNiq2LHZiiDYp9mE2Ykg2KfZhNio2KfYpti5INix2K/YpyDYudmE2Ykg2LHYs9in2YTYqSDYp9mE2KrYs9i52YrYsSIsImFucyI6dHJ1ZSwicHRzIjoxfV0sIm9yZGVyIjp7InB0cyI6MiwiaXRlbXMiOltdfSwibWF0Y2giOlt7ImEiOiIg2KfZhNin2KzYqtmF2KfYudin2Kog2KfZhNmF2LHYptmK2KkiLCJiIjoi2YfZiCDYp9is2KrZhdin2Lkg2YrYs9mF2K0g2KjYqtio2KfYr9mEINin2YTZhdi52YTZiNmF2KfYqiDYqNin2YTYtdmI2Kog2Ygg2KfZhNi12YjYsdipIiwicHRzIjoxfSx7ImEiOiLYp9mE2KjYsdmK2K8g2KfZhNin2YTZg9iq2LHZiNmG2YkgIiwiYiI6ItmH2Ygg2KjYsdmG2KfZhdisINmK2KrZititINiq2KjYp9iv2YQg2KfZhNix2LPYp9im2YQg2KfZhNix2YLZhdmK2Kkg2LnYqNixINi02KjZg9in2Kog2KfZhNin2YbYqtix2YbYqiIsInB0cyI6MX0seyJhIjoi2KfZhNio2LHZitivINin2YTYtdmI2KrZiSIsImIiOiLZh9mIINio2LHZhtin2YXYrCDZitiq2YrYrSDYqtio2KfYr9mEINin2YTYsdiz2KfYptmEINin2YTYtdmI2KrZitipINi52KjYsSDYtNio2YPYp9iqINin2YTYp9mG2KrYsdmG2KoiLCJwdHMiOjF9LHsiYSI6Itin2YTYqtmC2YjZitmFINin2YTYp9mE2YPYqtix2YjZhtmJIiwiYiI6ItmH2Ygg2KjYsdmG2KfZhdisINmK2LPYqtiu2K/ZhSDZhNiq2K7YstmK2YYg2YjYp9iz2KrYsdis2KfYuSDYp9mE2YXZiNin2LnZitivIiwicHRzIjoxfSx7ImEiOiLYp9mE2KfYsdi02YHYqSDYp9mE2KfZhNmD2KrYsdmI2YbZiSIsImIiOiLZh9mIINio2LHZhtin2YXYrCDZitiz2KrYrtiv2YUg2YTYp9iv2KfYsdipINmI2KrYrtiy2YrZhiDYp9mE2YXZhNmB2KfYqiAg2YHZiiDYtdmI2LHYqSDYsdmC2YXZitipIiwicHRzIjoxfV19</script>
+
+<script>
+var DEFAULT_DATA = {
+  isStudentVersion: false,
+  title: "منظومة الاختبارات الإلكترونية التفاعلية",
+  wa: "201001661731",
+  pass: "2026",
+  minutes: 10,
+  key: "exam_ashraf_01",
+  mcq: [
+    { q: "وحدة المعالجة المركزية في الحاسب تُعرف اختصاراً بـ:", opts: ["RAM", "CPU", "ROM", "GPU"], ans: 1, pts: 2 }
+  ],
+  tf: [
+    { q: "نظام التشغيل هو حلقة الوصل بين المستخدم ومكونات الحاسب المادية.", ans: true, pts: 1 }
+  ],
+  order: {
+    pts: 2,
+    items: ["تحديد المشكلة", "كتابة الخوارزمية", "كتابة الكود البرمجي", "اختبار البرنامج"]
+  },
+  match: [
+    { a: "لغة HTML", b: "تصميم هيكل صفحات الويب", pts: 1 },
+    { a: "لغة CSS", b: "تنسيق الألوان والخطوط", pts: 1 }
+  ]
+};
+
+function encodeData(obj) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+
+function decodeData(str) {
+  return JSON.parse(decodeURIComponent(escape(atob(str))));
+}
+
+var EXAM_DATA = DEFAULT_DATA;
+(function loadPayload() {
+  var raw = document.getElementById("examPayload").textContent.trim();
+  if (raw) {
+    try { EXAM_DATA = decodeData(raw); } catch (e) { EXAM_DATA = DEFAULT_DATA; }
+  }
+})();
+
+var userAns = { mcq: {}, tf: {}, order: [], match: {} };
+var timerSec = 0, timerInt = null, waUrl = "";
+
+function showView(id) {
+  ["viewTeacherAuth", "viewTeacherPanel", "viewLocked", "viewStart", "viewExam", "viewResult"].forEach(function(v) {
+    var el = document.getElementById(v);
+    if (el) el.classList.add("hide");
+  });
+  var target = document.getElementById(id);
+  if (target) target.classList.remove("hide");
+  window.scrollTo(0, 0);
+}
+
+function initSystem() {
+  document.getElementById("mainTitle").textContent = EXAM_DATA.title || DEFAULT_DATA.title;
+  document.getElementById("lblDuration").textContent = EXAM_DATA.minutes;
+
+  var tBtn = document.getElementById("btnTeacherMode");
+  if (EXAM_DATA.isStudentVersion) {
+    if (tBtn) tBtn.remove();
+  } else if (tBtn) {
+    tBtn.onclick = function() {
+      document.getElementById("teacherPass").value = "";
+      showView("viewTeacherAuth");
+    };
+  }
+
+  var isDone = false;
+  try { isDone = (localStorage.getItem(EXAM_DATA.key) === "done"); } catch (e) {}
+  showView(isDone ? "viewLocked" : "viewStart");
+
+  document.getElementById("btnCancelAuth").onclick = function() { showView("viewStart"); };
+
+  document.getElementById("btnCheckPass").onclick = function() {
+    if (document.getElementById("teacherPass").value.trim() === EXAM_DATA.pass) {
+      loadTeacherEditor();
+      showView("viewTeacherPanel");
+    } else {
+      alert("الرقم السري غير صحيح!");
+    }
+  };
+
+  document.getElementById("btnExitTeacher").onclick = function() {
+    saveTeacherInputs();
+    document.getElementById("mainTitle").textContent = EXAM_DATA.title;
+    document.getElementById("lblDuration").textContent = EXAM_DATA.minutes;
+    showView("viewStart");
+  };
+
+  document.getElementById("btnUnlock").onclick = function() {
+    if (document.getElementById("unlockPass").value.trim() === EXAM_DATA.pass) {
+      try { localStorage.removeItem(EXAM_DATA.key); } catch (e) {}
+      showView("viewStart");
+    } else {
+      alert("الرقم السري غير صحيح!");
+    }
+  };
+
+  document.getElementById("btnAddMcq").onclick = function() {
+    saveTeacherInputs();
+    EXAM_DATA.mcq.push({ q: "", opts: ["", "", "", ""], ans: 0, pts: 1 });
+    renderEditorLists();
+  };
+
+  document.getElementById("btnAddTf").onclick = function() {
+    saveTeacherInputs();
+    EXAM_DATA.tf.push({ q: "", ans: true, pts: 1 });
+    renderEditorLists();
+  };
+
+  document.getElementById("btnAddOrder").onclick = function() {
+    saveTeacherInputs();
+    EXAM_DATA.order.items.push("");
+    renderEditorLists();
+  };
+
+  document.getElementById("btnAddMatch").onclick = function() {
+    saveTeacherInputs();
+    EXAM_DATA.match.push({ a: "", b: "", pts: 1 });
+    renderEditorLists();
+  };
+
+  document.getElementById("btnStartExam").onclick = startExam;
+  document.getElementById("btnFinishExam").onclick = finishExam;
+  document.getElementById("btnExportStudent").onclick = exportStudentFile;
+  document.getElementById("btnPrintPdf").onclick = function() { window.print(); };
+  document.getElementById("btnManualWa").onclick = function() { if (waUrl) window.open(waUrl, "_blank"); };
+}
+
+function loadTeacherEditor() {
+  document.getElementById("cfgTitle").value = EXAM_DATA.title || DEFAULT_DATA.title;
+  document.getElementById("cfgWa").value = EXAM_DATA.wa;
+  document.getElementById("cfgMin").value = EXAM_DATA.minutes;
+  document.getElementById("cfgKey").value = EXAM_DATA.key;
+  document.getElementById("cfgPass").value = EXAM_DATA.pass;
+  renderEditorLists();
+}
+
+function saveTeacherInputs() {
+  EXAM_DATA.title = document.getElementById("cfgTitle").value.trim() || DEFAULT_DATA.title;
+  EXAM_DATA.wa = document.getElementById("cfgWa").value.trim();
+  EXAM_DATA.minutes = parseInt(document.getElementById("cfgMin").value) || 10;
+  EXAM_DATA.key = document.getElementById("cfgKey").value.trim() || "exam_01";
+  EXAM_DATA.pass = document.getElementById("cfgPass").value.trim() || "2026";
+}
+
+function makeInput(cls, val, ph, type) {
+  var inp = document.createElement("input");
+  inp.type = type || "text";
+  inp.className = cls;
+  inp.value = val;
+  if (ph) inp.placeholder = ph;
+  return inp;
+}
+
+function renderEditorLists() {
+  // 1. MCQ
+  var mDiv = document.getElementById("editMcq");
+  mDiv.innerHTML = "";
+  EXAM_DATA.mcq.forEach(function(item, i) {
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var top = document.createElement("div");
+    top.style.cssText = "display:flex; justify-content:space-between; align-items:center;";
+    var lbl = document.createElement("strong");
+    lbl.textContent = "سؤال " + (i + 1) + ":";
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn btn-red"; del.textContent = "حذف";
+    del.style.padding = "4px 10px";
+    del.onclick = function() { EXAM_DATA.mcq.splice(i, 1); renderEditorLists(); };
+    top.appendChild(lbl); top.appendChild(del);
+    card.appendChild(top);
+
+    var qInp = makeInput("field", item.q, "اكتب نص السؤال هنا");
+    qInp.oninput = function() { item.q = this.value; };
+    card.appendChild(qInp);
+
+    var grid = document.createElement("div");
+    grid.className = "grid-2";
+    item.opts.forEach(function(o, oi) {
+      var oInp = makeInput("field", o, "خيار " + (oi + 1));
+      oInp.oninput = function() { item.opts[oi] = this.value; };
+      grid.appendChild(oInp);
+    });
+    card.appendChild(grid);
+
+    var bot = document.createElement("div");
+    bot.className = "grid-2";
+    var sel = document.createElement("select");
+    sel.className = "field";
+    [0, 1, 2, 3].forEach(function(n) {
+      var opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = "الإجابة الصحيحة: خيار " + (n + 1);
+      if (item.ans === n) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = function() { item.ans = parseInt(this.value); };
+
+    var ptsInp = makeInput("field", item.pts, "الدرجة", "number");
+    ptsInp.step = "0.5"; ptsInp.min = "0.5";
+    ptsInp.oninput = function() { item.pts = parseFloat(this.value) || 1; };
+
+    bot.appendChild(sel); bot.appendChild(ptsInp);
+    card.appendChild(bot);
+    mDiv.appendChild(card);
+  });
+
+  // 2. TF
+  var tfDiv = document.getElementById("editTf");
+  tfDiv.innerHTML = "";
+  EXAM_DATA.tf.forEach(function(item, i) {
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var top = document.createElement("div");
+    top.style.cssText = "display:flex; justify-content:space-between; align-items:center;";
+    var lbl = document.createElement("strong");
+    lbl.textContent = "عبارة " + (i + 1) + ":";
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn btn-red"; del.textContent = "حذف";
+    del.style.padding = "4px 10px";
+    del.onclick = function() { EXAM_DATA.tf.splice(i, 1); renderEditorLists(); };
+    top.appendChild(lbl); top.appendChild(del);
+    card.appendChild(top);
+
+    var qInp = makeInput("field", item.q, "اكتب العبارة هنا");
+    qInp.oninput = function() { item.q = this.value; };
+    card.appendChild(qInp);
+
+    var bot = document.createElement("div");
+    bot.className = "grid-2";
+    var sel = document.createElement("select");
+    sel.className = "field";
+    var o1 = document.createElement("option"); o1.value = "true"; o1.textContent = "الإجابة: صح";
+    var o2 = document.createElement("option"); o2.value = "false"; o2.textContent = "الإجابة: خطأ";
+    if (item.ans) o1.selected = true; else o2.selected = true;
+    sel.appendChild(o1); sel.appendChild(o2);
+    sel.onchange = function() { item.ans = (this.value === "true"); };
+
+    var ptsInp = makeInput("field", item.pts, "الدرجة", "number");
+    ptsInp.step = "0.5"; ptsInp.min = "0.5";
+    ptsInp.oninput = function() { item.pts = parseFloat(this.value) || 1; };
+
+    bot.appendChild(sel); bot.appendChild(ptsInp);
+    card.appendChild(bot);
+    tfDiv.appendChild(card);
+  });
+
+  // 3. Order
+  var oDiv = document.getElementById("editOrder");
+  oDiv.innerHTML = "";
+  var ptsCard = document.createElement("div");
+  ptsCard.className = "card";
+  var ptsLbl = document.createElement("strong");
+  ptsLbl.textContent = "درجة سؤال الترتيب بالكامل:";
+  var oPts = makeInput("field", EXAM_DATA.order.pts, "الدرجة", "number");
+  oPts.step = "0.5"; oPts.min = "0.5";
+  oPts.oninput = function() { EXAM_DATA.order.pts = parseFloat(this.value) || 1; };
+  ptsCard.appendChild(ptsLbl); ptsCard.appendChild(oPts);
+  oDiv.appendChild(ptsCard);
+
+  EXAM_DATA.order.items.forEach(function(txt, i) {
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex; gap:6px; margin-bottom:6px; align-items:center;";
+    var inp = makeInput("field", txt, "الجملة رقم " + (i + 1) + " بالترتيب الصحيح");
+    inp.oninput = function() { EXAM_DATA.order.items[i] = this.value; };
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn btn-red"; del.textContent = "X";
+    del.onclick = function() { EXAM_DATA.order.items.splice(i, 1); renderEditorLists(); };
+    row.appendChild(inp); row.appendChild(del);
+    oDiv.appendChild(row);
+  });
+
+  // 4. Match
+  var maDiv = document.getElementById("editMatch");
+  maDiv.innerHTML = "";
+  EXAM_DATA.match.forEach(function(item, i) {
+    var card = document.createElement("div");
+    card.className = "card";
+    var inpA = makeInput("field", item.a, "العبارة في العمود (أ)");
+    inpA.oninput = function() { item.a = this.value; };
+    var inpB = makeInput("field", item.b, "ما يناسبها في العمود (ب)");
+    inpB.oninput = function() { item.b = this.value; };
+
+    var bot = document.createElement("div");
+    bot.style.cssText = "display:flex; gap:8px; align-items:center;";
+    var ptsInp = makeInput("field", item.pts, "الدرجة", "number");
+    ptsInp.step = "0.5"; ptsInp.min = "0.5";
+    ptsInp.oninput = function() { item.pts = parseFloat(this.value) || 1; };
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn btn-red"; del.textContent = "حذف";
+    del.onclick = function() { EXAM_DATA.match.splice(i, 1); renderEditorLists(); };
+
+    bot.appendChild(ptsInp); bot.appendChild(del);
+    card.appendChild(inpA); card.appendChild(inpB); card.appendChild(bot);
+    maDiv.appendChild(card);
+  });
+}
+
+function getCleanExamData() {
+  var clean = JSON.parse(JSON.stringify(EXAM_DATA));
+  clean.mcq = clean.mcq.filter(function(x) { return x.q.trim() !== ""; });
+  clean.tf = clean.tf.filter(function(x) { return x.q.trim() !== ""; });
+  clean.order.items = clean.order.items.filter(function(x) { return x.trim() !== ""; });
+  clean.match = clean.match.filter(function(x) { return x.a.trim() !== "" && x.b.trim() !== ""; });
+  return clean;
+}
+
+function exportStudentFile() {
+  saveTeacherInputs();
+  var studentData = getCleanExamData();
+  studentData.isStudentVersion = true;
+
+  var payloadStr = encodeData(studentData);
+  var fullSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+  var openTag = '<script id="examPayload" type="text/plain">';
+  var closeTag = '</' + 'script>';
+  var startIdx = fullSource.indexOf(openTag);
+  var endIdx = fullSource.indexOf(closeTag, startIdx);
+
+  var cleanHtml = fullSource;
+  if (startIdx !== -1 && endIdx !== -1) {
+    cleanHtml = fullSource.substring(0, startIdx + openTag.length) +
+                payloadStr +
+                fullSource.substring(endIdx);
+  }
+
+  var blob = new Blob([cleanHtml], { type: "text/html;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "اختبار_" + studentData.key + ".html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  }, 200);
+}
+
+function shuffleGuaranteed(arr) {
+  var copy = arr.slice();
+  if (copy.length < 2) return copy;
+  do {
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+  } while (JSON.stringify(copy) === JSON.stringify(arr));
+  return copy;
+}
+
+function startExam() {
+  var name = document.getElementById("studentName").value.trim();
+  if (name.split(/\s+/).length < 3) {
+    alert("يرجى كتابة الاسم الثلاثي كاملاً (ثلاثة أسماء على الأقل).");
+    return;
+  }
+  clearInterval(timerInt);
+  document.getElementById("timerBox").classList.remove("timer-warn");
+  userAns = { mcq: {}, tf: {}, order: [], match: {} };
+  document.getElementById("lblStudent").textContent = name;
+  buildStudentExam();
+  showView("viewExam");
+  timerSec = EXAM_DATA.minutes * 60;
+  updateTimerLabel();
+  timerInt = setInterval(function() {
+    timerSec--;
+    updateTimerLabel();
+    if (timerSec <= 60) document.getElementById("timerBox").classList.add("timer-warn");
+    if (timerSec <= 0) {
+      clearInterval(timerInt);
+      alert("انتهى الوقت المحدد للاختبار!");
+      finishExam();
+    }
+  }, 1000);
+}
+
+function updateTimerLabel() {
+  var m = String(Math.floor(Math.max(0, timerSec) / 60)).padStart(2, "0");
+  var s = String(Math.max(0, timerSec) % 60).padStart(2, "0");
+  document.getElementById("lblTimer").textContent = m + ":" + s;
+}
+
+function buildStudentExam() {
+  var data = getCleanExamData();
+  var box = document.getElementById("examContainer");
+  box.innerHTML = "";
+
+  if (data.mcq.length > 0) {
+    var sec1 = document.createElement("div");
+    sec1.className = "sec-title";
+    sec1.textContent = "أولاً: اختر الإجابة الصحيحة مما يلي:";
+    box.appendChild(sec1);
+
+    data.mcq.forEach(function(item, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var qTitle = document.createElement("div");
+      qTitle.style.fontWeight = "bold";
+      qTitle.textContent = (i + 1) + ". " + item.q + " (" + item.pts + " درجة)";
+      card.appendChild(qTitle);
+
+      item.opts.forEach(function(o, oi) {
+        if (!o.trim()) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = o;
+        btn.onclick = function() {
+          userAns.mcq[i] = oi;
+          card.querySelectorAll(".opt-btn").forEach(function(b) { b.classList.remove("selected"); });
+          btn.classList.add("selected");
+        };
+        card.appendChild(btn);
+      });
+      box.appendChild(card);
+    });
+  }
+
+  if (data.tf.length > 0) {
+    var sec2 = document.createElement("div");
+    sec2.className = "sec-title";
+    sec2.textContent = "ثانياً: ضع علامة (صح) أو (خطأ):";
+    box.appendChild(sec2);
+
+    data.tf.forEach(function(item, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var qTitle = document.createElement("div");
+      qTitle.style.fontWeight = "bold";
+      qTitle.textContent = (i + 1) + ". " + item.q + " (" + item.pts + " درجة)";
+      card.appendChild(qTitle);
+
+      [{ t: "صح ✔", v: true }, { t: "خطأ ✖", v: false }].forEach(function(ch) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = ch.t;
+        btn.onclick = function() {
+          userAns.tf[i] = ch.v;
+          card.querySelectorAll(".opt-btn").forEach(function(b) { b.classList.remove("selected"); });
+          btn.classList.add("selected");
+        };
+        card.appendChild(btn);
+      });
+      box.appendChild(card);
+    });
+  }
+
+  if (data.order.items.length > 0) {
+    userAns.order = shuffleGuaranteed(data.order.items);
+    var sec3 = document.createElement("div");
+    sec3.className = "sec-title";
+    sec3.textContent = "ثالثاً: رتب الجمل التالية بالترتيب الصحيح (" + data.order.pts + " درجة):";
+    box.appendChild(sec3);
+
+    var orderWrap = document.createElement("div");
+    orderWrap.id = "orderBox";
+    box.appendChild(orderWrap);
+    renderStudentOrder(orderWrap);
+  }
+
+  if (data.match.length > 0) {
+    var sec4 = document.createElement("div");
+    sec4.className = "sec-title";
+    sec4.textContent = "رابعاً: اختر من القائمة ما يناسب كل عبارة:";
+    box.appendChild(sec4);
+
+    var shuffledB = shuffleGuaranteed(data.match.map(function(x) { return x.b; }));
+    data.match.forEach(function(item, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var qTitle = document.createElement("div");
+      qTitle.style.fontWeight = "bold";
+      qTitle.textContent = (i + 1) + ". " + item.a + " (" + item.pts + " درجة)";
+      card.appendChild(qTitle);
+
+      var sel = document.createElement("select");
+      sel.className = "field";
+      var defOpt = document.createElement("option");
+      defOpt.value = "";
+      defOpt.textContent = "-- اختر الإجابة المناسبة --";
+      sel.appendChild(defOpt);
+
+      shuffledB.forEach(function(bVal) {
+        var opt = document.createElement("option");
+        opt.value = bVal;
+        opt.textContent = bVal;
+        sel.appendChild(opt);
+      });
+      sel.onchange = function() { userAns.match[i] = this.value; };
+      card.appendChild(sel);
+      box.appendChild(card);
+    });
+  }
+}
+
+function renderStudentOrder(container) {
+  var ob = container || document.getElementById("orderBox");
+  if (!ob) return;
+  ob.innerHTML = "";
+  userAns.order.forEach(function(txt, i) {
+    var row = document.createElement("div");
+    row.className = "card";
+    row.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:10px 14px;";
+
+    var span = document.createElement("span");
+    span.textContent = (i + 1) + " - " + txt;
+
+    var btns = document.createElement("div");
+    var up = document.createElement("button");
+    up.type = "button"; up.className = "btn"; up.style.padding = "4px 12px"; up.textContent = "▲";
+    up.onclick = function() {
+      if (i > 0) {
+        var tmp = userAns.order[i]; userAns.order[i] = userAns.order[i - 1]; userAns.order[i - 1] = tmp;
+        renderStudentOrder(ob);
+      }
+    };
+
+    var down = document.createElement("button");
+    down.type = "button"; down.className = "btn"; down.style.padding = "4px 12px"; down.textContent = "▼";
+    down.onclick = function() {
+      if (i < userAns.order.length - 1) {
+        var tmp = userAns.order[i]; userAns.order[i] = userAns.order[i + 1]; userAns.order[i + 1] = tmp;
+        renderStudentOrder(ob);
+      }
+    };
+
+    btns.appendChild(up); btns.appendChild(down);
+    row.appendChild(span); row.appendChild(btns);
+    ob.appendChild(row);
+  });
+}
+
+function addReviewCard(container, isOk, titleText, userText, correctText) {
+  var div = document.createElement("div");
+  div.className = isOk ? "ans-correct" : "ans-wrong";
+  var strong = document.createElement("strong");
+  strong.textContent = titleText;
+  div.appendChild(strong);
+  div.appendChild(document.createElement("br"));
+  var span = document.createElement("span");
+  span.textContent = "إجابتك: " + userText + (isOk ? " ✔" : " ✖ (الإجابة الصحيحة: " + correctText + ")");
+  div.appendChild(span);
+  container.appendChild(div);
+}
+
+function finishExam() {
+  clearInterval(timerInt);
+  var data = getCleanExamData();
+
+  if (data.isStudentVersion) {
+    try { localStorage.setItem(data.key, "done"); } catch (e) {}
+  }
+
+  var score = 0, total = 0;
+  var revBox = document.getElementById("detailedReview");
+  revBox.innerHTML = "";
+
+  data.mcq.forEach(function(item, i) {
+    total += item.pts;
+    var isOk = (userAns.mcq[i] === item.ans);
+    if (isOk) score += item.pts;
+    var uTxt = (userAns.mcq[i] !== undefined) ? item.opts[userAns.mcq[i]] : "لم يجب";
+    addReviewCard(revBox, isOk, "س: " + item.q, uTxt, item.opts[item.ans]);
+  });
+
+  data.tf.forEach(function(item, i) {
+    total += item.pts;
+    var isOk = (userAns.tf[i] === item.ans);
+    if (isOk) score += item.pts;
+    var uTxt = (userAns.tf[i] === undefined) ? "لم يجب" : (userAns.tf[i] ? "صح" : "خطأ");
+    addReviewCard(revBox, isOk, "س: " + item.q, uTxt, item.ans ? "صح" : "خطأ");
+  });
+
+  if (data.order.items.length > 0) {
+    total += data.order.pts;
+    var isOk = (JSON.stringify(userAns.order) === JSON.stringify(data.order.items));
+    if (isOk) score += data.order.pts;
+    addReviewCard(revBox, isOk, "سؤال الترتيب:", userAns.order.join(" ⬅ "), data.order.items.join(" ⬅ "));
+  }
+
+  data.match.forEach(function(item, i) {
+    total += item.pts;
+    var isOk = (userAns.match[i] === item.b);
+    if (isOk) score += item.pts;
+    addReviewCard(revBox, isOk, "توصيل (" + item.a + "):", userAns.match[i] || "لم يجب", item.b);
+  });
+
+  var sName = document.getElementById("studentName").value.trim();
+  var isPass = (score === total && total > 0);
+  var status = isPass ? "جدير" : "غير جدير";
+
+  document.getElementById("resName").textContent = sName;
+  document.getElementById("resScore").textContent = score + " من " + total;
+  var badge = document.getElementById("resBadge");
+  badge.textContent = status;
+  badge.style.background = isPass ? "#2a9d8f" : "#e63946";
+
+  var msg = "نتيجة: " + data.title + "\nإعداد: أ. أشرف عبد العزيز\nالطالب: " + sName + "\nالدرجة: " + score + " من " + total + "\nالتقييم: " + status;
+  waUrl = "https://wa.me/" + data.wa + "?text=" + encodeURIComponent(msg);
+
+  showView("viewResult");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSystem);
+} else {
+  initSystem();
+}
+</script>
+
+
+</body></html>
