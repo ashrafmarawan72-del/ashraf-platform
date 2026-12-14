@@ -348,7 +348,7 @@
 
   <script>
     // ضع رابط الـ CSV المنشور من Google Sheet هنا لتثبيته لجميع الطلاب
-    const DEFAULT_SHEET_CSV_URL = "";
+    const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM-v4WkikSbkrDnhNhQZ49xDpFVpCAae5YE8_pfDZutLxgn-yVaKK0kbzVvxgrjg/pub?gid=22800897&single=true&output=csv";
 
     let allItems = [];
     let currentTab = "مادة";
@@ -421,9 +421,11 @@
         else if (c === '"') { inQuotes = !inQuotes; }
         else if (c === ',' && !inQuotes) { row.push(col.trim()); col = ""; }
         else if ((c === '
-' || (c === '' && next === '
+' || (c === '
+' && next === '
 ')) && !inQuotes) {
-          if (c === '') i++;
+          if (c === '
+') i++;
           row.push(col.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = []; col = "";
