@@ -86,7 +86,7 @@
     <p>منصة تعليمية متكاملة خاصة بالتعليم التجاري (جميع الشعب والصفوف)</p>
     <div class="top-btns">
       <button type="button" class="btn-top" onclick="openPassModal()">⚙️ الإعدادات</button>
-      <button type="button" class="btn-top" id="btn-logout" style="display:none" onclick="logoutStudent()">🚪 تغيير الشعبة / الخروج</button>
+      <button type="button" class="btn-top" id="btn-logout" style="display: none;" onclick="logoutStudent()">🚪 تغيير الشعبة / الخروج</button>
     </div>
   </header>
 
@@ -230,20 +230,20 @@
     <div id="main-app" style="display: none;">
       <div class="user-bar">
         <div>
-          👤 الطالب: <strong id="disp-student-name"></strong> |
-          🏢 الشعبة: <strong id="disp-student-track" style="color:var(--a)"></strong> |
-          🎓 الصف: <strong id="disp-student-grade" style="color:var(--s)"></strong>
+          👤 الطالب: <strong id="disp-student-name">اشرف عبد العزيز</strong> |
+          🏢 الشعبة: <strong id="disp-student-track" style="color:var(--a)">فني سكرتير</strong> |
+          🎓 الصف: <strong id="disp-student-grade" style="color:var(--s)">الصف الأول</strong>
         </div>
 
         <div class="grade-switch-wrap">
           <span style="font-size:0.85rem;font-weight:bold;color:var(--muted)">الصفوف الدراسية للشعبة:</span>
-          <button type="button" class="grade-pill" data-grade="الصف الأول" onclick="switchStudentGrade('الصف الأول')">الصف الأول</button>
+          <button type="button" class="grade-pill active" data-grade="الصف الأول" onclick="switchStudentGrade('الصف الأول')">الصف الأول</button>
           <button type="button" class="grade-pill" data-grade="الصف الثاني" onclick="switchStudentGrade('الصف الثاني')">الصف الثاني</button>
           <button type="button" class="grade-pill" data-grade="الصف الثالث" onclick="switchStudentGrade('الصف الثالث')">الصف الثالث</button>
         </div>
 
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="sync-badge" id="sync-badge">⚠️ تعذر الاتصال بالشيت</span>
+          <span class="sync-badge" id="sync-badge">☁️ محدث تلقائياً (0 عنصر)</span>
           <button type="button" class="btn-sm" style="background:var(--s)" onclick="syncGoogleSheet()">🔄 تحديث</button>
         </div>
       </div>
@@ -272,11 +272,11 @@
                 <th style="width:220px">الإجراءات</th>
               </tr>
             </thead>
-            <tbody id="content-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b">لا توجد عناصر مضافة في قسم (مادة) لشعبة ( - ) حالياً.</td></tr></tbody>
+            <tbody id="content-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b">لا توجد عناصر مضافة في قسم (مادة) لشعبة (فني سكرتير - الصف الأول) حالياً.</td></tr></tbody>
           </table>
         </div>
 
-        <div id="exam-viewer">
+        <div id="exam-viewer" style="display: none;">
           <div class="exam-viewer-bar">
             <strong id="exam-viewer-title" style="color:var(--p)"></strong>
             <button type="button" class="btn-sm" style="background:var(--err)" onclick="closeExamViewer()">✖️ إغلاق الاختبار</button>
@@ -294,7 +294,7 @@
         </div>
 
         <h4 style="color:var(--p);margin-bottom:0.8rem">💬 الأسئلة والإجابات المنشورة لهذا الصف:</h4>
-        <div id="student-qa-list"></div>
+        <div id="student-qa-list"><div class="qa-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px"><strong>👤 نموذج توضيحي</strong><div><span class="badge badge-track">فني سكرتير</span> <span class="badge">الصف الأول</span></div></div><p style="color:var(--p);font-weight:500">❓ ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟</p><div class="qa-answer"><strong>✍️ رد أ/ أشرف عبد العزيز:</strong> السكرتارية العامة تخدم المنشأة ككل (مثل البريد والمحفوظات)، بينما السكرتارية المتخصصة تختص بمجال معين مثل السكرتارية القانونية أو الطبية.</div></div></div>
       </div>
     </div>
 
@@ -307,7 +307,7 @@
   <script id="embedded-data" type="application/json">
   {
   "adminPass": "ashraf5975",
-  "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM-v4WkikSbkrDnhNhQZ49xDpFVpCAae5YE8_pfDZutLxgn-yVaKK0kbzVvxgrjg/pub?gid=22800897&single=true&output=csv",
+  "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/1Otkf2hko8LuU9LB0RwZDiE07VW1shtXX/edit?gid=22800897#gid=22800897",
   "tracks": [
     {
       "id": "secretary",
@@ -736,9 +736,7 @@
             url: (r[3] || "").trim(),
             track: resolveTrackName(r[4])
           };
-        }).filter(function (item) {
-          return item.title && item.url && isTrackVisible(item.track);
-        });
+        }).filter(function (item) { return item.title && item.url && isTrackVisible(item.track); });
 
         badge.textContent = "☁️ محدث تلقائياً (" + sheetItems.length + " عنصر)";
         renderStudentView();
@@ -1002,4 +1000,4 @@ document.getElementById("content-section").classList.remove("active");
     initData();
   </script>
 
-</body></html>
+</body><chatgpt-sidebar data-rendered="true" data-gpts-theme="light"></chatgpt-sidebar></html>
