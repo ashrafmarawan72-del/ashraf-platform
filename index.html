@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المكتبة الرقمية - أ/ أشرف عبد العزيز | خاصة بالتعليم التجاري</title>
@@ -91,7 +90,7 @@
     </div>
   </header>
 
-  <div id="pass-modal">
+  <div id="pass-modal" style="display: none;">
     <div class="modal-box">
       <h3 style="color:var(--p);margin-bottom:8px">🔐 الدخول إلى الإعدادات</h3>
       <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">أدخل كلمة مرور المعلم للمتابعة:</p>
@@ -103,7 +102,7 @@
     </div>
   </div>
 <div class="container">
-    <div id="admin-panel">
+    <div id="admin-panel" style="display: none;">
       <div class="admin-header">
         <div>
           <h3 style="color:var(--p)">🛠️ لوحة إعدادات وإدارة المنصة (أ/ أشرف عبد العزيز)</h3>
@@ -116,19 +115,19 @@
       </div>
 
       <div class="admin-tabs">
-        <button type="button" class="admin-tab active" onclick="switchAdminTab('adm-tracks', this)">👁️ إظهار / إخفاء الشعب</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-tracks', this)">👁️ إظهار / إخفاء الشعب</button>
         <button type="button" class="admin-tab" onclick="switchAdminTab('adm-add', this)">➕ إضافة مادة / ملخص / اختبار</button>
         <button type="button" class="admin-tab" onclick="switchAdminTab('adm-manage', this)">📋 إدارة وحذف المحتوى</button>
         <button type="button" class="admin-tab" onclick="switchAdminTab('adm-qa', this)">💬 أسئلة الطلاب والرد عليها</button>
-        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-sheet', this)">☁️ ربط Google Sheet</button>
+        <button type="button" class="admin-tab active" onclick="switchAdminTab('adm-sheet', this)">☁️ ربط Google Sheet</button>
       </div>
 
-      <div id="adm-tracks" class="admin-section active">
+      <div id="adm-tracks" class="admin-section">
         <h4 style="color:var(--p);margin-bottom:8px">🎛️ التحكم في إتاحة الشعب (المهن) للطلاب:</h4>
         <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px">
           الشعبة المفعلة <strong>(متاحة)</strong> تظهر للطالب في شاشة الدخول بكل صفوفها وكتبها واختباراتها. الشعبة <strong>(مخفية)</strong> تُحجب تماماً عن الطالب بكل ما بداخلها.
         </p>
-        <div id="adm-tracks-list"></div>
+        <div id="adm-tracks-list"><div class="track-control-card"><div><strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: فني سكرتير</strong> <span class="status-pill status-on">✅ متاحة وتظهر للطلاب</span></div><button type="button" class="btn-sm" style="background: var(--err);">🙈 إخفاء المهنة وحجبها</button></div><div class="track-control-card"><div><strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: فني تسويق إلكتروني</strong> <span class="status-pill status-on">✅ متاحة وتظهر للطلاب</span></div><button type="button" class="btn-sm" style="background: var(--err);">🙈 إخفاء المهنة وحجبها</button></div><div class="track-control-card"><div><strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: فني كاتب حسابات</strong> <span class="status-pill status-on">✅ متاحة وتظهر للطلاب</span></div><button type="button" class="btn-sm" style="background: var(--err);">🙈 إخفاء المهنة وحجبها</button></div><div class="track-control-card"><div><strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: فني تأمينات</strong> <span class="status-pill status-on">✅ متاحة وتظهر للطلاب</span></div><button type="button" class="btn-sm" style="background: var(--err);">🙈 إخفاء المهنة وحجبها</button></div><div class="track-control-card"><div><strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: فني مبيعات</strong> <span class="status-pill status-on">✅ متاحة وتظهر للطلاب</span></div><button type="button" class="btn-sm" style="background: var(--err);">🙈 إخفاء المهنة وحجبها</button></div></div>
       </div>
 
       <div id="adm-add" class="admin-section">
@@ -136,7 +135,7 @@
         <div class="grid-2">
           <div>
             <label class="form-label">اختر الشعبة (المهنة):</label>
-            <select id="new-item-track" class="inp"></select>
+            <select id="new-item-track" class="inp"><option value="فني سكرتير">فني سكرتير</option><option value="فني تسويق إلكتروني">فني تسويق إلكتروني</option><option value="فني كاتب حسابات">فني كاتب حسابات</option><option value="فني تأمينات">فني تأمينات</option><option value="فني مبيعات">فني مبيعات</option></select>
           </div>
           <div>
             <label class="form-label">اختر الصف الدراسي:</label>
@@ -165,9 +164,7 @@
       <div id="adm-manage" class="admin-section">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
           <h4 style="color:var(--p)">📋 جميع المحتويات المضافة يدوياً حالياً:</h4>
-          <select id="adm-filter-track" class="inp" style="width:auto;margin-bottom:0" onchange="renderAdminItemsTable()">
-            <option value="الكل">عرض كل الشعب</option>
-          </select>
+          <select id="adm-filter-track" class="inp" style="width:auto;margin-bottom:0" onchange="renderAdminItemsTable()"><option value="الكل">عرض كل الشعب</option><option value="فني سكرتير">فني سكرتير</option><option value="فني تسويق إلكتروني">فني تسويق إلكتروني</option><option value="فني كاتب حسابات">فني كاتب حسابات</option><option value="فني تأمينات">فني تأمينات</option><option value="فني مبيعات">فني مبيعات</option></select>
         </div>
         <div class="table-wrap">
           <table>
@@ -181,17 +178,17 @@
                 <th>حذف</th>
               </tr>
             </thead>
-            <tbody id="adm-items-tbody"></tbody>
+            <tbody id="adm-items-tbody"><tr><td colspan="6" style="text-align:center;color:#64748b;padding:1rem">لا توجد عناصر مضافة يدوياً في هذه الشعبة.</td></tr></tbody>
           </table>
         </div>
       </div>
 
       <div id="adm-qa" class="admin-section">
         <h4 style="color:var(--p);margin-bottom:8px">💬 أسئلة الطلاب الواردة للمنصة (اكتب الإجابة وانشرها أو احذف السؤال):</h4>
-        <div id="adm-qa-container"></div>
+        <div id="adm-qa-container"><div style="border: 1px solid rgb(203, 213, 225); border-radius: 8px; padding: 10px; margin-bottom: 10px; background: rgb(248, 250, 252);"><div><strong>👤 نموذج توضيحي (فني سكرتير - الصف الأول):</strong><p style="margin:4px 0;color:#0f172a">ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟</p></div><input type="text" class="inp" placeholder="اكتب إجابتك هنا ليراها الطالب..." style="margin-bottom: 8px;"><div style="display: flex; gap: 8px; flex-wrap: wrap;"><button type="button" class="btn-sm" style="background: var(--ok);">✅ حفظ ونشر الإجابة</button><button type="button" class="btn-sm" style="background: var(--err);">🗑️ حذف السؤال</button></div></div></div>
       </div>
 
-      <div id="adm-sheet" class="admin-section">
+      <div id="adm-sheet" class="admin-section active">
         <h4 style="color:var(--p);margin-bottom:8px">☁️ رابط ملف Google Sheet المنشور بصيغة CSV:</h4>
         <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
           ترتيب الأعمدة في الشيت:<br>
@@ -206,7 +203,7 @@
       </div>
     </div>
 
-    <div id="login-screen">
+    <div id="login-screen" style="display: block;">
       <h2>المكتبة الرقمية - أ/ أشرف عبد العزيز</h2>
       <div class="sub">منصة خاصة بالتعليم التجاري</div>
       <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.2rem">
@@ -217,9 +214,7 @@
       <input type="text" id="login-name" class="inp" placeholder="اكتب اسمك الثلاثي هنا...">
 
       <label class="form-label" for="login-track">اختر الشعبة (المهنة):</label>
-      <select id="login-track" class="inp">
-        <option value="">-- اختر الشعبة (المهنة) --</option>
-      </select>
+      <select id="login-track" class="inp"><option value="">-- اختر الشعبة (المهنة) --</option><option value="فني سكرتير">شعبة فني سكرتير</option><option value="فني تسويق إلكتروني">شعبة فني تسويق إلكتروني</option><option value="فني كاتب حسابات">شعبة فني كاتب حسابات</option><option value="فني تأمينات">شعبة فني تأمينات</option><option value="فني مبيعات">شعبة فني مبيعات</option></select>
 
       <label class="form-label" for="login-grade">اختر الصف الدراسي:</label>
       <select id="login-grade" class="inp">
@@ -232,7 +227,7 @@
       <button type="button" class="btn" onclick="enterStudentPortal()">🚀 دخول المكتبة الرقمية</button>
     </div>
 
-    <div id="main-app">
+    <div id="main-app" style="display: none;">
       <div class="user-bar">
         <div>
           👤 الطالب: <strong id="disp-student-name"></strong> |
@@ -248,7 +243,7 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="sync-badge" id="sync-badge">🟢 جاهز</span>
+          <span class="sync-badge" id="sync-badge">⚠️ تعذر الاتصال بالشيت</span>
           <button type="button" class="btn-sm" style="background:var(--s)" onclick="syncGoogleSheet()">🔄 تحديث</button>
         </div>
       </div>
@@ -277,7 +272,7 @@
                 <th style="width:220px">الإجراءات</th>
               </tr>
             </thead>
-            <tbody id="content-tbody"></tbody>
+            <tbody id="content-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b">لا توجد عناصر مضافة في قسم (مادة) لشعبة ( - ) حالياً.</td></tr></tbody>
           </table>
         </div>
 
@@ -306,32 +301,52 @@
   </div>
 
   <footer>
-    جميع الحقوق محفوظة &copy; المكتبة الرقمية للتعليم التجاري - إعداد وإشراف أ/ أشرف عبد العزيز
+    جميع الحقوق محفوظة © المكتبة الرقمية للتعليم التجاري - إعداد وإشراف أ/ أشرف عبد العزيز
   </footer>
 
   <script id="embedded-data" type="application/json">
   {
-    "adminPass": "ashraf5975",
-    "sheetCsvUrl": "https://google.com",
-    "tracks": [
-      { "id": "secretary", "name": "فني سكرتير", "visible": true },
-      { "id": "emarketing", "name": "فني تسويق إلكتروني", "visible": true },
-      { "id": "accounting", "name": "فني كاتب حسابات", "visible": true },
-      { "id": "insurance", "name": "فني تأمينات", "visible": true },
-      { "id": "sales", "name": "فني مبيعات", "visible": true }
-    ],
-    "items": [],
-    "qaList": [
-      {
-        "id": 1,
-        "student": "نموذج توضيحي",
-        "track": "فني سكرتير",
-        "grade": "الصف الأول",
-        "question": "ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟",
-        "answer": "السكرتارية العامة تخدم المنشأة ككل (مثل البريد والمحفوظات)، بينما السكرتارية المتخصصة تختص بمجال معين مثل السكرتارية القانونية أو الطبية."
-      }
-    ]
-  }
+  "adminPass": "ashraf5975",
+  "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM-v4WkikSbkrDnhNhQZ49xDpFVpCAae5YE8_pfDZutLxgn-yVaKK0kbzVvxgrjg/pub?gid=22800897&single=true&output=csv",
+  "tracks": [
+    {
+      "id": "secretary",
+      "name": "فني سكرتير",
+      "visible": true
+    },
+    {
+      "id": "emarketing",
+      "name": "فني تسويق إلكتروني",
+      "visible": true
+    },
+    {
+      "id": "accounting",
+      "name": "فني كاتب حسابات",
+      "visible": true
+    },
+    {
+      "id": "insurance",
+      "name": "فني تأمينات",
+      "visible": true
+    },
+    {
+      "id": "sales",
+      "name": "فني مبيعات",
+      "visible": true
+    }
+  ],
+  "items": [],
+  "qaList": [
+    {
+      "id": 1,
+      "student": "نموذج توضيحي",
+      "track": "فني سكرتير",
+      "grade": "الصف الأول",
+      "question": "ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟",
+      "answer": "السكرتارية العامة تخدم المنشأة ككل (مثل البريد والمحفوظات)، بينما السكرتارية المتخصصة تختص بمجال معين مثل السكرتارية القانونية أو الطبية."
+    }
+  ]
+}
   </script>
 
   <script>
@@ -984,5 +999,5 @@ document.getElementById("content-section").classList.remove("active");
 
     initData();
   </script>
-</body>
-</html>
+
+</body></html>
