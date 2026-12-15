@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المكتبة الرقمية - أ/ أشرف عبد العزيز | مهنة فني سكرتير</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبة الرقمية - أ/ أشرف عبد العزيز | خاصة بالتعليم التجاري</title>
   <style>
     :root {
       --p: #0f172a;
@@ -18,544 +18,167 @@
       --muted: #64748b;
       --border: #cbd5e1;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--t);
-      line-height: 1.6;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--p), var(--s));
-      color: #fff;
-      padding: 1.4rem 1rem;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-      margin-bottom: 0.25rem;
-    }
-
-    header p {
-      color: #bae6fd;
-      font-weight: bold;
-      font-size: 1rem;
-    }
-
-    .top-btns {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-top {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: bold;
-      transition: all 0.2s;
-    }
-
-    .btn-top:hover {
-      background: #fff;
-      color: var(--p);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
-    }
-
-    /* شاشة الدخول الأساسية */
-    #login-screen {
-      max-width: 500px;
-      margin: 2.5rem auto;
-      background: var(--c);
-      padding: 2.2rem 1.8rem;
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-      border-top: 6px solid var(--s);
-      text-align: center;
-    }
-
-    #login-screen h2 {
-      color: var(--p);
-      font-size: 1.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    #login-screen .sub {
-      color: var(--s);
-      font-weight: bold;
-      font-size: 1.05rem;
-      margin-bottom: 1.2rem;
-      background: var(--s-light);
-      padding: 6px 12px;
-      border-radius: 8px;
-      display: inline-block;
-    }
-
-    .form-label {
-      display: block;
-      text-align: right;
-      font-weight: bold;
-      color: var(--p);
-      margin-bottom: 4px;
-      font-size: 0.92rem;
-    }
-
-    .inp {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.98rem;
-      background: #fff;
-    }
-
-    .inp:focus {
-      outline: none;
-      border-color: var(--s);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
-
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 11px 16px;
-      background: var(--s);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn:hover {
-      background: var(--p);
-    }
-
-    /* لوحة تحكم وإعدادات المنصة للمسئول */
-    #admin-panel {
-      display: none;
-      background: #fffbeb;
-      border: 2px solid var(--a);
-      border-radius: 12px;
-      padding: 1.4rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 2px solid #fde68a;
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .admin-actions-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: none;
-      color: #fff;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-sm:hover {
-      opacity: 0.9;
-    }
-
-    .admin-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-
-    .admin-tab {
-      padding: 8px 14px;
-      border: 1px solid #f59e0b;
-      background: #fff;
-      color: var(--p);
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .admin-tab.active {
-      background: var(--a);
-      color: #fff;
-    }
-
-    .admin-section {
-      display: none;
-      background: #fff;
-      padding: 1.2rem;
-      border-radius: 10px;
-      border: 1px solid #fde68a;
-    }
-
-    .admin-section.active {
-      display: block;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    /* واجهة الطالب الرئيسية */
-    #main-app {
-      display: none;
-    }
-
-    .user-bar {
-      background: var(--c);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-right: 5px solid var(--s);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .grade-switch-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .grade-pill {
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
-      color: var(--t);
-    }
-
-    .grade-pill.active {
-      background: var(--s);
-      color: #fff;
-      border-color: var(--s);
-    }
-
-    .sync-badge {
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: bold;
-    }
-
-    /* تبويبات الطالب المنفصلة */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin-bottom: 1.2rem;
-    }
-
-    .main-tab {
-      padding: 11px 14px;
-      background: var(--c);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.95rem;
-      color: var(--muted);
-      transition: all 0.2s;
-    }
-
-    .main-tab.active {
-      background: var(--p);
-      color: #fff;
-      border-color: var(--p);
-    }
-
-    .tab-content {
-      display: none;
-      background: var(--c);
-      padding: 1.4rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 1rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .search-inp {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      min-width: 240px;
-      font-size: 0.92rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 520px;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      text-align: right;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--p);
-      font-weight: bold;
-    }
-
-    tr:hover {
-      background: #f8fafc;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      background: var(--s-light);
-      color: var(--p);
-    }
-
-    .badge-sheet {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-local {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    /* عارض الاختبار المدمج */
-    #exam-viewer {
-      display: none;
-      margin-top: 1rem;
-      border-top: 4px solid var(--a);
-      padding-top: 1rem;
-    }
-
-    .exam-frame {
-      width: 100%;
-      height: 680px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      margin-top: 10px;
-    }
-
-    /* قسم الأسئلة والأجوبة */
-    .qa-card {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-right: 4px solid var(--ok);
-      padding: 1rem;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .qa-pending {
-      background: #fffbeb;
-      border-color: #fde68a;
-      border-right-color: var(--a);
-    }
-
-    .qa-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .qa-ans {
-      background: #fff;
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-top: 8px;
-      color: var(--ok);
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 2rem;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--t); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--p), var(--s)); color: #fff; padding: 1.4rem 1rem; text-align: center; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    header h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
+    header p { color: #bae6fd; font-weight: bold; font-size: 1rem; }
+    .top-btns { position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-top { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.55); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: bold; }
+    .btn-top:hover { background: #fff; color: var(--p); }
+    .container { max-width: 1150px; margin: 1.5rem auto; padding: 0 1rem; }
+    #pass-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-box { background: #fff; width: 100%; max-width: 390px; padding: 1.6rem; border-radius: 12px; border-top: 5px solid var(--a); box-shadow: 0 15px 35px rgba(0,0,0,0.25); text-align: center; }
+    #login-screen { max-width: 520px; margin: 2rem auto; background: var(--c); padding: 2.2rem 1.8rem; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 6px solid var(--s); text-align: center; }
+    #login-screen h2 { color: var(--p); font-size: 1.48rem; margin-bottom: 0.4rem; }
+    #login-screen .sub { color: var(--s); font-weight: bold; font-size: 1.05rem; margin-bottom: 1.2rem; background: var(--s-light); padding: 6px 14px; border-radius: 8px; display: inline-block; }
+    .form-label { display: block; text-align: right; font-weight: bold; color: var(--p); margin-bottom: 4px; font-size: 0.92rem; }
+    .inp { width: 100%; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 8px; margin-bottom: 14px; font-size: 0.98rem; background: #fff; }
+    .inp:focus { outline: none; border-color: var(--s); box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+    .btn { display: inline-block; width: 100%; padding: 11px 16px; background: var(--s); color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn:hover { background: var(--p); }
+    .btn-sm { padding: 6px 12px; border-radius: 6px; border: none; color: #fff; font-weight: bold; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    #admin-panel { display: none; background: #fffbeb; border: 2px solid var(--a); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.5rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #fde68a; padding-bottom: 0.9rem; margin-bottom: 1.2rem; }
+    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+    .admin-tab { padding: 8px 14px; border: 1px solid #f59e0b; background: #fff; color: var(--p); border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .admin-tab.active { background: var(--a); color: #fff; }
+    .admin-section { display: none; background: #fff; padding: 1.2rem; border-radius: 10px; border: 1px solid #fde68a; }
+    .admin-section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .track-control-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: #f8fafc; flex-wrap: wrap; gap: 10px; }
+    .status-pill { padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: bold; }
+    .status-on { background: #dcfce7; color: #166534; }
+    .status-off { background: #fee2e2; color: #991b1b; }
+    #main-app { display: none; }
+    .user-bar { background: var(--c); padding: 12px 16px; border-radius: 10px; margin-bottom: 1.2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-right: 5px solid var(--s); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .grade-pill { padding: 5px 11px; border: 1px solid var(--border); background: #f8fafc; border-radius: 20px; font-size: 0.85rem; font-weight: bold; cursor: pointer; color: var(--t); }
+    .grade-pill.active { background: var(--s); color: #fff; border-color: var(--s); }
+    .sync-badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: bold; }
+    .main-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 1.2rem; }
+    .main-tab { padding: 11px 14px; background: var(--c); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 0.95rem; color: var(--muted); }
+    .main-tab.active { background: var(--p); color: #fff; border-color: var(--p); }
+    .tab-content { display: none; background: var(--c); padding: 1.4rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .tab-content.active { display: block; }
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .search-inp { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; min-width: 240px; font-size: 0.92rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: var(--p); font-weight: bold; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; background: var(--s-light); color: var(--p); }
+    .badge-track { background: #fef3c7; color: #92400e; }
+    #exam-viewer { display: none; margin-top: 1.2rem; border-top: 4px solid var(--a); padding-top: 1rem; }
+    .exam-viewer-bar { display: flex; justify-content: space-between; align-items: center; background: #fffbeb; padding: 10px 14px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #fde68a; }
+    iframe.exam-frame { width: 100%; height: 620px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .qa-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-bottom: 12px; background: #f8fafc; }
+    .qa-answer { margin-top: 8px; padding: 10px 12px; background: #dcfce7; border-right: 4px solid var(--ok); border-radius: 6px; color: #14532d; }
+    footer { text-align: center; padding: 1.5rem 1rem; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+    @media (max-width: 650px) {
+      .top-btns { position: static; justify-content: center; margin-top: 10px; }
+      header h1 { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="top-btns">
-      <button type="button" class="btn-top" id="btn-open-admin">⚙️ إعدادات المنصة (المعلم)</button>
-      <button type="button" class="btn-top" id="btn-logout" style="display:none">🚪 خروج</button>
-    </div>
     <h1>المكتبة الرقمية - أ/ أشرف عبد العزيز</h1>
-    <p>منصة متخصصة لمهنة فني سكرتير (نظام الجدارات والسكرتارية التجارية)</p>
+    <p>منصة تعليمية متكاملة خاصة بالتعليم التجاري (جميع الشعب والصفوف)</p>
+    <div class="top-btns">
+      <button type="button" class="btn-top" onclick="openPassModal()">⚙️ الإعدادات</button>
+      <button type="button" class="btn-top" id="btn-logout" style="display:none" onclick="logoutStudent()">🚪 تغيير الشعبة / الخروج</button>
+    </div>
   </header>
 
-  <div class="container">
-
-    <!-- لوحة تحكم وإعدادات المعلم (صلاحيات الإضافة والحذف والرد محصورة هنا فقط) -->
+  <div id="pass-modal">
+    <div class="modal-box">
+      <h3 style="color:var(--p);margin-bottom:8px">🔐 الدخول إلى الإعدادات</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">أدخل كلمة مرور المعلم للمتابعة:</p>
+      <input type="password" id="admin-pass-inp" class="inp" placeholder="اكتب كلمة المرور..." onkeydown="if(event.key==='Enter') checkAdminPass()">
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn" style="background:var(--ok)" onclick="checkAdminPass()">✅ دخول</button>
+        <button type="button" class="btn" style="background:var(--err)" onclick="closePassModal()">✖️ إلغاء</button>
+      </div>
+    </div>
+  </div>
+<div class="container">
     <div id="admin-panel">
       <div class="admin-header">
         <div>
-          <h3 style="color:var(--p)">⚙️ إعدادات المنصة ولوحة تحكم أ/ أشرف عبد العزيز</h3>
-          <span style="font-size:0.85rem;color:#92400e">يتم حفظ جميع الإضافات والتعديلات والحذف تلقائياً، ويمكنك تصدير نسخة محدثة بضغطة زر</span>
+          <h3 style="color:var(--p)">🛠️ لوحة إعدادات وإدارة المنصة (أ/ أشرف عبد العزيز)</h3>
+          <small style="color:var(--muted)">تحكم كامل في إظهار وإخفاء الشعب، إضافة المحتوى، والرد على الطلاب.</small>
         </div>
-        <div class="admin-actions-bar">
-          <button type="button" class="btn-sm" style="background:var(--ok)" id="btn-export-html">💾 حفظ وتصدير المنصة المحدثة (index.html)</button>
-          <button type="button" class="btn-sm" style="background:var(--err)" id="btn-close-admin">✖️ إغلاق الإعدادات</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-sm" style="background:var(--ok)" onclick="exportFinalHtml()">💾 حفظ وتصدير ملف المنصة (index.html)</button>
+          <button type="button" class="btn-sm" style="background:var(--err)" onclick="closeAdminPanel()">✖️ إغلاق الإعدادات</button>
         </div>
       </div>
 
       <div class="admin-tabs">
-        <button type="button" class="admin-tab active" data-admintab="adm-add">➕ إضافة (مادة / ملخص / اختبار)</button>
-        <button type="button" class="admin-tab" data-admintab="adm-manage">🗑️ إدارة وحذف المحتوى (مواد / ملخصات / اختبارات)</button>
-        <button type="button" class="admin-tab" data-admintab="adm-sheet">☁️ ربط Google Sheet</button>
-        <button type="button" class="admin-tab" data-admintab="adm-qa">💬 أسئلة الطلاب (رد / حذف)</button>
+        <button type="button" class="admin-tab active" onclick="switchAdminTab('adm-tracks', this)">👁️ إظهار / إخفاء الشعب</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-add', this)">➕ إضافة مادة / ملخص / اختبار</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-manage', this)">📋 إدارة وحذف المحتوى</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-qa', this)">💬 أسئلة الطلاب والرد عليها</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('adm-sheet', this)">☁️ ربط Google Sheet</button>
       </div>
 
-      <!-- 1. إضافة مادة أو ملخص أو اختبار منفصل -->
-      <div id="adm-add" class="admin-section active">
-        <h4 style="color:var(--p);margin-bottom:10px">إضافة عنصر جديد إلى المنصة (محفوظ آلياً):</h4>
-        <div class="grid-2">
-          <div>
-            <label class="form-label">1. نوع الإضافة (منفصل):</label>
-            <select id="adm-type" class="inp">
-              <option value="مادة">📚 مادة دراسية / كتاب PDF</option>
-              <option value="ملخص">📝 ملخص / مذكرة مراجعة</option>
-              <option value="اختبار">⏱️ اختبار إلكتروني (HTML أو نموذج)</option>
-            </select>
-          </div>
-          <div>
-            <label class="form-label">2. الصف الدراسي المستهدف:</label>
-            <select id="adm-grade" class="inp">
-              <option value="الصف الأول">الصف الأول (فني سكرتير)</option>
-              <option value="الصف الثاني">الصف الثاني (فني سكرتير)</option>
-              <option value="الصف الثالث">الصف الثالث (فني سكرتير)</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="form-label">3. اسم المادة أو الملخص أو الاختبار:</label>
-            <input type="text" id="adm-title" class="inp" placeholder="مثال: السكرتارية العربية - الوحدة الأولى" />
-          </div>
-          <div>
-            <label class="form-label">4. الرابط (Google Drive أو رابط الاختبار HTML):</label>
-            <input type="url" id="adm-url" class="inp" style="direction:ltr" placeholder="https://..." />
-          </div>
-        </div>
-        <button type="button" class="btn" style="background:var(--ok)" id="btn-add-item">➕ إضافة وحفظ في المنصة فوراً</button>
+      <div id="adm-tracks" class="admin-section active">
+        <h4 style="color:var(--p);margin-bottom:8px">🎛️ التحكم في إتاحة الشعب (المهن) للطلاب:</h4>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px">
+          الشعبة المفعلة <strong>(متاحة)</strong> تظهر للطالب في شاشة الدخول بكل صفوفها وكتبها واختباراتها. الشعبة <strong>(مخفية)</strong> تُحجب تماماً عن الطالب بكل ما بداخلها.
+        </p>
+        <div id="adm-tracks-list"></div>
       </div>
 
-      <!-- 2. إدارة وحذف جميع المحتويات (المحلية + المجلوبة من Google Sheet) -->
-      <div id="adm-manage" class="admin-section">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <h4 style="color:var(--p)">إدارة وحذف المواد والملخصات والاختبارات:</h4>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <select id="adm-filter-type" class="inp" style="margin:0;padding:6px 10px;width:auto">
-              <option value="الكل">كل الأنواع</option>
-              <option value="مادة">المواد الدراسية فقط</option>
-              <option value="ملخص">الملخصات فقط</option>
-              <option value="اختبار">الاختبارات فقط</option>
-            </select>
-            <select id="adm-filter-grade" class="inp" style="margin:0;padding:6px 10px;width:auto">
-              <option value="الكل">كل الصفوف</option>
+      <div id="adm-add" class="admin-section">
+        <h4 style="color:var(--p);margin-bottom:10px">➕ إضافة كتاب دراسي أو ملخص أو اختبار إلكتروني:</h4>
+        <div class="grid-2">
+          <div>
+            <label class="form-label">اختر الشعبة (المهنة):</label>
+            <select id="new-item-track" class="inp"></select>
+          </div>
+          <div>
+            <label class="form-label">اختر الصف الدراسي:</label>
+            <select id="new-item-grade" class="inp">
               <option value="الصف الأول">الصف الأول</option>
               <option value="الصف الثاني">الصف الثاني</option>
               <option value="الصف الثالث">الصف الثالث</option>
             </select>
-            <button type="button" class="btn-sm" style="background:var(--s)" id="btn-restore-hidden" title="استعادة العناصر المحذوفة من Google Sheet">♻️ استعادة المحذوف من الشيت</button>
           </div>
+          <div>
+            <label class="form-label">نوع المحتوى (القسم):</label>
+            <select id="new-item-type" class="inp">
+              <option value="مادة">📚 كتاب / مادة دراسية (PDF)</option>
+              <option value="ملخص">📝 ملخص / مذكرة مراجعة</option>
+              <option value="اختبار">⏱️ اختبار إلكتروني</option>
+            </select>
+          </div>
+        </div>
+        <label class="form-label">عنوان الكتاب / الملخص / الاختبار:</label>
+        <input type="text" id="new-item-title" class="inp" placeholder="مثال: مبادئ التسويق الإلكتروني - الترم الأول">
+        <label class="form-label">رابط الملف على Google Drive أو رابط الاختبار على GitHub:</label>
+        <input type="text" id="new-item-url" class="inp" placeholder="https://...">
+        <button type="button" class="btn" onclick="saveNewItem()">✅ إضافة إلى المنصة</button>
+      </div>
+
+      <div id="adm-manage" class="admin-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h4 style="color:var(--p)">📋 جميع المحتويات المضافة يدوياً حالياً:</h4>
+          <select id="adm-filter-track" class="inp" style="width:auto;margin-bottom:0" onchange="renderAdminItemsTable()">
+            <option value="الكل">عرض كل الشعب</option>
+          </select>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:50px">م</th>
-                <th style="width:100px">النوع</th>
-                <th style="width:130px">الصف الدراسي</th>
+                <th>م</th>
+                <th>الشعبة</th>
+                <th>الصف</th>
+                <th>القسم</th>
                 <th>العنوان</th>
-                <th style="width:110px">المصدر</th>
-                <th style="width:90px">إجراء</th>
+                <th>حذف</th>
               </tr>
             </thead>
             <tbody id="adm-items-tbody"></tbody>
@@ -563,428 +186,665 @@
         </div>
       </div>
 
-      <!-- 3. ربط Google Sheet -->
-      <div id="adm-sheet" class="admin-section">
-        <h4 style="color:var(--p);margin-bottom:6px">☁️ إعداد رابط Google Sheet (CSV)</h4>
-        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px">
-          يتم جلب كافة المواد والاختبارات المسجلة في جدول Google Sheet تلقائياً ودمجها مع إضافاتك في المنصة.
-        </p>
-        <label class="form-label">رابط ملف Google Sheet المنشور بصيغة CSV:</label>
-        <input type="url" id="adm-sheet-url" class="inp" style="direction:ltr" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
-        <button type="button" class="btn" style="background:var(--p)" id="btn-save-sheet">🔗 حفظ الرابط وتحديث البيانات من السحابة</button>
-      </div>
-
-      <!-- 4. الرد على أسئلة الطلاب وحذفها -->
       <div id="adm-qa" class="admin-section">
         <h4 style="color:var(--p);margin-bottom:8px">💬 أسئلة الطلاب الواردة للمنصة (اكتب الإجابة وانشرها أو احذف السؤال):</h4>
         <div id="adm-qa-container"></div>
       </div>
+
+      <div id="adm-sheet" class="admin-section">
+        <h4 style="color:var(--p);margin-bottom:8px">☁️ رابط ملف Google Sheet المنشور بصيغة CSV:</h4>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
+          ترتيب الأعمدة في الشيت:<br>
+          <strong>العمود A:</strong> الصف (الصف الأول / الصف الثاني / الصف الثالث)<br>
+          <strong>العمود B:</strong> النوع (مادة / ملخص / اختبار)<br>
+          <strong>العمود C:</strong> العنوان<br>
+          <strong>العمود D:</strong> الرابط<br>
+          <strong>العمود E:</strong> اسم المهنة/الشعبة (اختيار ذكي: سكرتير، تسويق، حسابات، تأمينات، مبيعات — وإذا تُرك فارغاً يُحسب فني سكرتير)
+        </p>
+        <input type="text" id="sheet-url-input" class="inp" placeholder="https://google.com">
+        <button type="button" class="btn" onclick="saveSheetUrl()">💾 حفظ الرابط ومزامنة البيانات</button>
+      </div>
     </div>
 
-    <!-- شاشة الدخول الأساسية -->
     <div id="login-screen">
       <h2>المكتبة الرقمية - أ/ أشرف عبد العزيز</h2>
-      <div class="sub">منصة متخصصة لمهنة فني سكرتير</div>
+      <div class="sub">منصة خاصة بالتعليم التجاري</div>
       <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.2rem">
-        مرحباً بك! يرجى كتابة اسمك واختيار الصف الدراسي للانتقال مباشرة إلى المواد والملخصات والاختبارات الخاصة بصفك.
+        مرحباً بك! اكتب اسمك، ثم اختر <strong>الشعبة (المهنة)</strong> والصف الدراسي للانتقال مباشرة إلى الكتب والملخصات والاختبارات والأسئلة الخاصة بصفك.
       </p>
 
       <label class="form-label" for="login-name">اسم الطالب بالكامل:</label>
-      <input type="text" id="login-name" class="inp" placeholder="اكتب اسمك الثلاثي هنا..." />
+      <input type="text" id="login-name" class="inp" placeholder="اكتب اسمك الثلاثي هنا...">
 
-      <label class="form-label" for="login-grade">اختر الصف الدراسي المراد الدخول إليه:</label>
-      <select id="login-grade" class="inp">
-        <option value="">-- اختر الصف الدراسي --</option>
-        <option value="الصف الأول">الصف الأول التجاري (فني سكرتير)</option>
-        <option value="الصف الثاني">الصف الثاني التجاري (فني سكرتير)</option>
-        <option value="الصف الثالث">الصف الثالث التجاري (فني سكرتير)</option>
+      <label class="form-label" for="login-track">اختر الشعبة (المهنة):</label>
+      <select id="login-track" class="inp">
+        <option value="">-- اختر الشعبة (المهنة) --</option>
       </select>
 
-      <button type="button" class="btn" id="btn-student-enter">🚀 دخول المكتبة الرقمية</button>
+      <label class="form-label" for="login-grade">اختر الصف الدراسي:</label>
+      <select id="login-grade" class="inp">
+        <option value="">-- اختر الصف الدراسي --</option>
+        <option value="الصف الأول">الصف الأول التجاري</option>
+        <option value="الصف الثاني">الصف الثاني التجاري</option>
+        <option value="الصف الثالث">الصف الثالث التجاري</option>
+      </select>
+
+      <button type="button" class="btn" onclick="enterStudentPortal()">🚀 دخول المكتبة الرقمية</button>
     </div>
 
-    <!-- واجهة الزائرين والطلاب (للعرض والتحميل والأداء فقط دون أي أزرار حذف) -->
     <div id="main-app">
       <div class="user-bar">
         <div>
-          👤 مرحباً: <strong id="disp-student-name"></strong> | 🎓 الصف: <strong id="disp-student-grade" style="color:var(--s)"></strong>
+          👤 الطالب: <strong id="disp-student-name"></strong> |
+          🏢 الشعبة: <strong id="disp-student-track" style="color:var(--a)"></strong> |
+          🎓 الصف: <strong id="disp-student-grade" style="color:var(--s)"></strong>
         </div>
 
-        <!-- التقسيم الذكي للصفوف -->
         <div class="grade-switch-wrap">
-          <span style="font-size:0.85rem;font-weight:bold;color:var(--muted)">تبديل الصف:</span>
-          <button type="button" class="grade-pill" data-grade="الصف الأول">الصف الأول</button>
-          <button type="button" class="grade-pill" data-grade="الصف الثاني">الصف الثاني</button>
-          <button type="button" class="grade-pill" data-grade="الصف الثالث">الصف الثالث</button>
-          <button type="button" class="grade-pill" data-grade="الكل">كل الصفوف</button>
+          <span style="font-size:0.85rem;font-weight:bold;color:var(--muted)">الصفوف الدراسية للشعبة:</span>
+          <button type="button" class="grade-pill" data-grade="الصف الأول" onclick="switchStudentGrade('الصف الأول')">الصف الأول</button>
+          <button type="button" class="grade-pill" data-grade="الصف الثاني" onclick="switchStudentGrade('الصف الثاني')">الصف الثاني</button>
+          <button type="button" class="grade-pill" data-grade="الصف الثالث" onclick="switchStudentGrade('الصف الثالث')">الصف الثالث</button>
         </div>
 
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="sync-badge" id="sync-badge">⏳ جاري المزامنة...</span>
-          <button type="button" class="btn-sm" style="background:var(--s)" id="btn-sync-now">🔄 تحديث</button>
+          <span class="sync-badge" id="sync-badge">🟢 جاهز</span>
+          <button type="button" class="btn-sm" style="background:var(--s)" onclick="syncGoogleSheet()">🔄 تحديث</button>
         </div>
       </div>
 
-      <!-- أقسام المنصة المنفصلة -->
       <div class="main-tabs">
-        <button type="button" class="main-tab active" data-tab="مادة">📚 المواد الدراسية (PDF)</button>
-        <button type="button" class="main-tab" data-tab="ملخص">📝 الملخصات والمذكرات</button>
-        <button type="button" class="main-tab" data-tab="اختبار">⏱️ الاختبارات الإلكترونية</button>
-        <button type="button" class="main-tab" data-tab="اسأل">❓ اسأل المعلم</button>
+        <button type="button" class="main-tab active" onclick="switchMainTab('مادة', this)">📚 الكتب والمواد الدراسية</button>
+        <button type="button" class="main-tab" onclick="switchMainTab('ملخص', this)">📝 الملخصات والمذكرات</button>
+        <button type="button" class="main-tab" onclick="switchMainTab('اختبار', this)">⏱️ الاختبارات الإلكترونية</button>
+        <button type="button" class="main-tab" onclick="switchMainTab('اسأل', this)">❓ أسئلة الطلاب واستفساراتهم</button>
       </div>
 
-      <!-- محتوى الجداول (المواد / الملخصات / الاختبارات) -->
       <div id="content-section" class="tab-content active">
         <div class="filter-bar">
-          <h3 id="section-heading" style="color:var(--p)">📚 المواد الدراسية المتاحة</h3>
-          <input type="text" id="search-input" class="search-inp" placeholder="🔍 ابحث باسم المادة أو الاختبار..." />
+          <h3 id="section-heading" style="color:var(--p)">📚 الكتب والمواد الدراسية (PDF)</h3>
+          <input type="text" id="search-input" class="search-inp" placeholder="🔍 ابحث بالاسم داخل هذا الصف..." oninput="renderStudentView()">
         </div>
 
-        <div id="table-container" class="table-wrap">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:60px">م</th>
-                <th style="width:140px">الصف الدراسي</th>
-                <th id="col-item-title">اسم المادة الدراسية</th>
-                <th style="width:230px">الإجراءات</th>
+                <th style="width:55px">م</th>
+                <th style="width:155px">الشعبة</th>
+                <th style="width:120px">الصف</th>
+                <th id="col-item-title">اسم الكتاب / المادة الدراسية</th>
+                <th style="width:220px">الإجراءات</th>
               </tr>
             </thead>
             <tbody id="content-tbody"></tbody>
           </table>
         </div>
 
-        <!-- عارض الاختبار التفاعلي داخل المنصة -->
         <div id="exam-viewer">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <h3 id="exam-viewer-title" style="color:var(--p)"></h3>
-            <div style="display:flex;gap:8px">
-              <a id="exam-ext-btn" href="#" target="_blank" rel="noopener" class="btn-sm" style="background:var(--s)">↗️ فتح في صفحة مستقلة</a>
-              <button type="button" id="btn-close-exam" class="btn-sm" style="background:var(--err)">✖️ إغلاق الاختبار</button>
-            </div>
+          <div class="exam-viewer-bar">
+            <strong id="exam-viewer-title" style="color:var(--p)"></strong>
+            <button type="button" class="btn-sm" style="background:var(--err)" onclick="closeExamViewer()">✖️ إغلاق الاختبار</button>
           </div>
-          <iframe id="exam-iframe" class="exam-frame" src=""></iframe>
+          <iframe id="exam-frame" class="exam-frame" src=""></iframe>
         </div>
       </div>
 
-      <!-- قسم اسأل المعلم -->
       <div id="qa-section" class="tab-content">
-        <h3 style="color:var(--p);margin-bottom:6px">❓ اطرح سؤالك للأستاذ أشرف عبد العزيز</h3>
-        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">
-          اكتب سؤالك في المادة الدراسية وسيظهر في لوحة المعلم للرد عليه، كما يمكنك إرسال تنبيه عبر واتساب.
-        </p>
-        <textarea id="student-q-input" class="inp" rows="3" placeholder="اكتب سؤالك هنا بوضوح..."></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem">
-          <button type="button" class="btn" style="width:auto;background:var(--p)" id="btn-submit-question">📩 إرسال السؤال للمنصة</button>
-          <button type="button" class="btn" style="width:auto;background:var(--ok)" id="btn-submit-wa">📱 إرسال السؤال + تنبيه واتساب للمعلم</button>
+        <h3 style="color:var(--p);margin-bottom:0.8rem">❓ اسأل أ/ أشرف عبد العزيز (خاص بشعبتك وصفك الدراسي)</h3>
+        <div style="background:#f8fafc;padding:1rem;border-radius:10px;border:1px solid var(--border);margin-bottom:1.2rem">
+<label class="form-label" for="qa-question-inp">اكتب سؤالك أو استفسارك هنا:</label>
+          <textarea id="qa-question-inp" class="inp" rows="3" placeholder="اكتب سؤالك في المنهج وسيقوم المعلم بالرد عليه هنا..."></textarea>
+          <button type="button" class="btn" style="max-width:250px" onclick="submitStudentQA()">📨 إرسال السؤال للمعلم</button>
         </div>
 
-        <h4 style="color:var(--p);margin-bottom:10px;border-top:1px solid var(--border);padding-top:1rem">💬 الأسئلة وإجابات الأستاذ أشرف:</h4>
-        <div id="qa-list-board"></div>
+        <h4 style="color:var(--p);margin-bottom:0.8rem">💬 الأسئلة والإجابات المنشورة لهذا الصف:</h4>
+        <div id="student-qa-list"></div>
       </div>
     </div>
 
   </div>
 
   <footer>
-    المكتبة الرقمية - إعداد وتطوير: أ/ أشرف عبد العزيز | مهنة فني سكرتير
+    جميع الحقوق محفوظة &copy; المكتبة الرقمية للتعليم التجاري - إعداد وإشراف أ/ أشرف عبد العزيز
   </footer>
 
+  <script id="embedded-data" type="application/json">
+  {
+    "adminPass": "ashraf5975",
+    "sheetCsvUrl": "https://google.com",
+    "tracks": [
+      { "id": "secretary", "name": "فني سكرتير", "visible": true },
+      { "id": "emarketing", "name": "فني تسويق إلكتروني", "visible": true },
+      { "id": "accounting", "name": "فني كاتب حسابات", "visible": true },
+      { "id": "insurance", "name": "فني تأمينات", "visible": true },
+      { "id": "sales", "name": "فني مبيعات", "visible": true }
+    ],
+    "items": [],
+    "qaList": [
+      {
+        "id": 1,
+        "student": "نموذج توضيحي",
+        "track": "فني سكرتير",
+        "grade": "الصف الأول",
+        "question": "ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟",
+        "answer": "السكرتارية العامة تخدم المنشأة ككل (مثل البريد والمحفوظات)، بينما السكرتارية المتخصصة تختص بمجال معين مثل السكرتارية القانونية أو الطبية."
+      }
+    ]
+  }
+  </script>
+
   <script>
-    const TEACHER_PHONE = "201001661731";
-    const ADMIN_PASS = "ashraf2026";
+    const ADMIN_PASSWORD = "ashraf5975";
+    const DEFAULT_SHEET_URL = "https://google.com";
 
-    /*_PERSISTENT_STATE_START_*/
-    let SAVED_STATE = {
-      sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM-v4WkikSbkrDnhNhQZ49xDpFVpCAae5YE8_pfDZutLxgn-yVaKK0kbzVvxgrjg/pub?gid=22800897&single=true&output=csv",
-      customItems: [],
-      hiddenSheetKeys: [],
-      qaItems: [
-        {
-          id: 1,
-          student: "نموذج توضيحي",
-          grade: "الصف الأول",
-          question: "ما الفرق بين السكرتارية العامة والسكرتارية المتخصصة؟",
-          answer: "السكرتارية العامة تقدم خدمات مكتبية عامة للإدارة، بينما المتخصصة تختص بمجال محدد كالسكرتارية القانونية أو الطبية أو الصحفية."
-        }
-      ]
+    const DEFAULT_TRACKS = [
+      { id: "secretary", name: "فني سكرتير", visible: true },
+      { id: "emarketing", name: "فني تسويق إلكتروني", visible: true },
+      { id: "accounting", name: "فني كاتب حسابات", visible: true },
+      { id: "insurance", name: "فني تأمينات", visible: true },
+      { id: "sales", name: "فني مبيعات", visible: true }
+    ];
+
+    let appState = {
+      adminPass: ADMIN_PASSWORD,
+      sheetCsvUrl: DEFAULT_SHEET_URL,
+      tracks: JSON.parse(JSON.stringify(DEFAULT_TRACKS)),
+      items: [],
+      qaList: []
     };
-    /*_PERSISTENT_STATE_END_*/
 
-    let sheetCsvUrl = localStorage.getItem("ash_lib_csv") || SAVED_STATE.sheetCsvUrl;
-    let customItems = [];
-    let hiddenSheetKeys = [];
-    let qaItems = [];
     let sheetItems = [];
-
-    try {
-      const storedItems = localStorage.getItem("ash_lib_items");
-      customItems = storedItems ? JSON.parse(storedItems) : (SAVED_STATE.customItems || []);
-      const storedHidden = localStorage.getItem("ash_lib_hidden_sheet");
-      hiddenSheetKeys = storedHidden ? JSON.parse(storedHidden) : (SAVED_STATE.hiddenSheetKeys || []);
-      const storedQa = localStorage.getItem("ash_lib_qa");
-      qaItems = storedQa ? JSON.parse(storedQa) : (SAVED_STATE.qaItems || []);
-    } catch (e) {
-      customItems = SAVED_STATE.customItems || [];
-      hiddenSheetKeys = SAVED_STATE.hiddenSheetKeys || [];
-      qaItems = SAVED_STATE.qaItems || [];
-    }
-
-    function persistAllToBrowser() {
-      localStorage.setItem("ash_lib_csv", sheetCsvUrl);
-      localStorage.setItem("ash_lib_items", JSON.stringify(customItems));
-      localStorage.setItem("ash_lib_hidden_sheet", JSON.stringify(hiddenSheetKeys));
-      localStorage.setItem("ash_lib_qa", JSON.stringify(qaItems));
-    }
-
-    function makeSheetKey(item) {
-      return [item.grade, item.type, item.title, item.url].join("||");
-    }
-
-    let currentStudent = { name: "", grade: "الصف الأول" };
+    let currentStudent = { name: "", track: "", grade: "" };
     let activeTab = "مادة";
 
-    function getDriveLinks(url) {
-      const cleanUrl = (url || "").trim();
-      const match = cleanUrl.match(/[-\w]{25,}/);
-      if (cleanUrl.includes("drive.google.com") && match) {
-        const fileId = match[0];
-        return {
-          viewUrl: "https://drive.google.com/file/d/" + fileId + "/view",
-          downloadUrl: "https://drive.google.com/uc?export=download&id=" + fileId
-        };
-      }
-      return { viewUrl: cleanUrl, downloadUrl: cleanUrl };
+    function normalizeGrade(rawGrade) {
+      const val = (rawGrade || "").trim().replace(/أ|إ|آ/g, "ا");
+      if (val.includes("الاول") || val.includes("الأول")) return "الصف الأول";
+      if (val.includes("الثاني") || val.includes("الثانى")) return "الصف الثاني";
+      if (val.includes("الثالث")) return "الصف الثالث";
+      return (rawGrade || "").trim();
     }
 
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], col = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i], next = text[i + 1];
-        if (c === '"' && inQuotes && next === '"') {
-          col += '"';
-          i++;
-        } else if (c === '"') {
-          inQuotes = !inQuotes;
-        } else if (c === ',' && !inQuotes) {
-          row.push(col.trim());
-          col = "";
-        } else if ((c === '\r' || c === '\n') && !inQuotes) {
-          if (c === '\r' && next === '\n') i++;
-          row.push(col.trim());
-          if (row.some(cell => cell !== "")) rows.push(row);
-          row = [];
-          col = "";
-        } else {
-          col += c;
+    function resolveTrackName(rawTrack) {
+      const val = (rawTrack || "").trim();
+      if (!val) return "فني سكرتير";
+      if (val.includes("سكرتير") || val.includes("سكرتارية")) return "فني سكرتير";
+      if (val.includes("تسويق")) return "فني تسويق إلكتروني";
+      if (val.includes("حسابات") || val.includes("محاسب")) return "فني كاتب حسابات";
+      if (val.includes("تأمين") || val.includes("تامين")) return "فني تأمينات";
+      if (val.includes("مبيعات") || val.includes("بيع")) return "فني مبيعات";
+      const exact = appState.tracks.find(function (t) { return t.name === val; });
+      return exact ? exact.name : val;
+    }
+
+    function initData() {
+      try {
+        const embedded = JSON.parse(document.getElementById("embedded-data").textContent);
+        if (embedded) {
+          appState.adminPass = ADMIN_PASSWORD;
+          appState.sheetCsvUrl = embedded.sheetCsvUrl || DEFAULT_SHEET_URL;
+          if (Array.isArray(embedded.tracks) && embedded.tracks.length) appState.tracks = embedded.tracks;
+          if (Array.isArray(embedded.items)) appState.items = embedded.items;
+          if (Array.isArray(embedded.qaList)) appState.qaList = embedded.qaList;
         }
-      }
-      if (col !== "" || row.length > 0) {
-        row.push(col.trim());
-        if (row.some(cell => cell !== "")) rows.push(row);
-      }
-      return rows;
+      } catch (e) {}
+
+      try {
+        const localSaved = JSON.parse(localStorage.getItem("ash_commerce_state_v7") || "null");
+        if (localSaved) {
+          if (Array.isArray(localSaved.tracks) && localSaved.tracks.length) appState.tracks = localSaved.tracks;
+          if (Array.isArray(localSaved.items)) appState.items = localSaved.items;
+          if (Array.isArray(localSaved.qaList)) appState.qaList = localSaved.qaList;
+          if (typeof localSaved.sheetCsvUrl === "string" && localSaved.sheetCsvUrl) {
+            appState.sheetCsvUrl = localSaved.sheetCsvUrl;
+          }
+        }
+      } catch (e) {}
+
+      appState.adminPass = ADMIN_PASSWORD;
+      const sheetInp = document.getElementById("sheet-url-input");
+      if (sheetInp) sheetInp.value = appState.sheetCsvUrl;
+
+      populateTrackSelects();
+      renderAdminTracks();
+      renderAdminItemsTable();
+      renderAdminQA();
     }
 
-    function getVisibleSheetItems() {
-      return sheetItems.filter(item => !hiddenSheetKeys.includes(makeSheetKey(item)));
+    function saveStateLocally() {
+      try {
+        localStorage.setItem("ash_commerce_state_v7", JSON.stringify(appState));
+      } catch (e) {}
     }
 
-    function deleteAnyItem(item) {
-      if (!confirm("هل أنت متأكد من حذف (" + item.title + ") نهائياً؟")) return;
-      if (item.source === "local") {
-        customItems = customItems.filter(x => x.id !== item.id);
+    function isTrackVisible(trackName) {
+      const normalized = resolveTrackName(trackName);
+      const found = appState.tracks.find(function (t) { return t.name === normalized; });
+      return found ? found.visible : false;
+    }
+
+    function openPassModal() {
+      const modal = document.getElementById("pass-modal");
+      const inp = document.getElementById("admin-pass-inp");
+      modal.style.display = "flex";
+      inp.value = "";
+      setTimeout(function () { inp.focus(); }, 50);
+    }
+
+    function closePassModal() {
+      document.getElementById("pass-modal").style.display = "none";
+    }
+
+    function checkAdminPass() {
+      const val = document.getElementById("admin-pass-inp").value.trim();
+      if (val === ADMIN_PASSWORD) {
+        closePassModal();
+        const panel = document.getElementById("admin-panel");
+        panel.style.display = "block";
+        panel.scrollIntoView({ behavior: "smooth" });
+        renderAdminTracks();
+        renderAdminItemsTable();
+        renderAdminQA();
       } else {
-        const key = makeSheetKey(item);
-        if (!hiddenSheetKeys.includes(key)) hiddenSheetKeys.push(key);
+        alert("❌ كلمة المرور غير صحيحة!");
       }
-      persistAllToBrowser();
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("admin-panel").style.display = "none";
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll(".admin-tab").forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".admin-section").forEach(function (s) { s.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function populateTrackSelects() {
+      const loginTrackSel = document.getElementById("login-track");
+      const prevLoginVal = loginTrackSel.value;
+      loginTrackSel.innerHTML = '<option value="">-- اختر الشعبة (المهنة) --</option>';
+      appState.tracks.filter(function (t) { return t.visible; }).forEach(function (t) {
+        const opt = document.createElement("option");
+        opt.value = t.name;
+        opt.textContent = "شعبة " + t.name;
+        loginTrackSel.appendChild(opt);
+      });
+      if ([].slice.call(loginTrackSel.options).some(function (o) { return o.value === prevLoginVal; })) {
+        loginTrackSel.value = prevLoginVal;
+      }
+
+      const newTrackSel = document.getElementById("new-item-track");
+      newTrackSel.innerHTML = "";
+      appState.tracks.forEach(function (t) {
+        const opt = document.createElement("option");
+        opt.value = t.name;
+        opt.textContent = t.name + (t.visible ? "" : " (مخفية حالياً)");
+        newTrackSel.appendChild(opt);
+      });
+
+      const filterTrackSel = document.getElementById("adm-filter-track");
+      const prevFilter = filterTrackSel.value;
+      filterTrackSel.innerHTML = '<option value="الكل">عرض كل الشعب</option>';
+      appState.tracks.forEach(function (t) {
+        const opt = document.createElement("option");
+        opt.value = t.name;
+        opt.textContent = t.name;
+        filterTrackSel.appendChild(opt);
+      });
+      if (prevFilter) filterTrackSel.value = prevFilter;
+    }
+
+    function renderAdminTracks() {
+      const wrap = document.getElementById("adm-tracks-list");
+      wrap.innerHTML = "";
+
+      appState.tracks.forEach(function (track, idx) {
+        const card = document.createElement("div");
+        card.className = "track-control-card";
+
+        const info = document.createElement("div");
+        info.innerHTML = '<strong style="font-size:1.05rem;color:var(--p)">🏢 مهنة: ' + track.name + '</strong> ';
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "status-pill " + (track.visible ? "status-on" : "status-off");
+        statusSpan.textContent = track.visible ? "✅ متاحة وتظهر للطلاب" : "🚫 مخفية ومحجوبة عن الطلاب";
+        info.appendChild(statusSpan);
+
+        const btnToggle = document.createElement("button");
+        btnToggle.type = "button";
+        btnToggle.className = "btn-sm";
+        btnToggle.style.background = track.visible ? "var(--err)" : "var(--ok)";
+        btnToggle.textContent = track.visible ? "🙈 إخفاء المهنة وحجبها" : "👁️ إظهار المهنة للطلاب";
+        btnToggle.onclick = function () {
+          appState.tracks[idx].visible = !appState.tracks[idx].visible;
+          saveStateLocally();
+          populateTrackSelects();
+          renderAdminTracks();
+
+          if (currentStudent.track && !isTrackVisible(currentStudent.track)) {
+            logoutStudent();
+          } else if (currentStudent.track) {
+            renderStudentView();
+            renderQABoard();
+}
+        };
+
+        card.appendChild(info);
+        card.appendChild(btnToggle);
+        wrap.appendChild(card);
+      });
+    }
+
+    function saveNewItem() {
+      const track = document.getElementById("new-item-track").value;
+      const grade = document.getElementById("new-item-grade").value;
+      const type = document.getElementById("new-item-type").value;
+      const title = document.getElementById("new-item-title").value.trim();
+      const url = document.getElementById("new-item-url").value.trim();
+
+      if (!title || !url) {
+        alert("يرجى إدخال العنوان والرابط أولاً!");
+        return;
+      }
+
+      appState.items.unshift({ track, grade, type, title, url });
+      saveStateLocally();
+      document.getElementById("new-item-title").value = "";
+      document.getElementById("new-item-url").value = "";
       renderAdminItemsTable();
       renderStudentView();
+      alert("✅ تمت الإضافة بنجاح إلى (" + track + " - " + grade + ")!");
     }
 
-    function deleteQuestionById(qId) {
-      if (!confirm("هل أنت متأكد من حذف هذا السؤال؟")) return;
-      qaItems = qaItems.filter(q => q.id !== qId);
-      persistAllToBrowser();
-      renderAdminQA();
-      renderQABoard();
+    function renderAdminItemsTable() {
+      const tbody = document.getElementById("adm-items-tbody");
+      const filterTrack = document.getElementById("adm-filter-track").value || "الكل";
+      tbody.innerHTML = "";
+
+      const list = appState.items
+        .map(function (item, originalIndex) { return Object.assign({}, item, { originalIndex: originalIndex }); })
+        .filter(function (item) { return filterTrack === "الكل" || resolveTrackName(item.track) === filterTrack; });
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:1rem">لا توجد عناصر مضافة يدوياً في هذه الشعبة.</td></tr>';
+        return;
+      }
+
+      list.forEach(function (item, idx) {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td>' + (idx + 1) + '</td>' +
+          '<td><span class="badge badge-track">' + resolveTrackName(item.track) + '</span></td>' +
+          '<td><span class="badge">' + normalizeGrade(item.grade) + '</span></td>' +
+          '<td>' + item.type + '</td>' +
+          '<td><strong>' + item.title + '</strong></td>';
+
+        const tdDel = document.createElement("td");
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn-sm";
+        btnDel.style.background = "var(--err)";
+        btnDel.textContent = "🗑️ حذف";
+        btnDel.onclick = function () {
+          if (confirm("هل أنت متأكد من حذف (" + item.title + ")؟")) {
+            appState.items.splice(item.originalIndex, 1);
+            saveStateLocally();
+            renderAdminItemsTable();
+            renderStudentView();
+          }
+        };
+        tdDel.appendChild(btnDel);
+        tr.appendChild(tdDel);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAdminQA() {
+      const container = document.getElementById("adm-qa-container");
+      container.innerHTML = "";
+
+      if (appState.qaList.length === 0) {
+        container.innerHTML = '<p style="color:#64748b">لا توجد أسئلة من الطلاب حالياً.</p>';
+        return;
+      }
+
+      appState.qaList.forEach(function (q, idx) {
+        const box = document.createElement("div");
+        box.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;background:#f8fafc";
+
+        const head = document.createElement("div");
+        head.innerHTML = '<strong>👤 ' + q.student + ' (' + resolveTrackName(q.track) + ' - ' + q.grade + '):</strong><p style="margin:4px 0;color:#0f172a">' + q.question + '</p>';
+
+        const inpAns = document.createElement("input");
+        inpAns.type = "text";
+        inpAns.className = "inp";
+        inpAns.style.marginBottom = "8px";
+        inpAns.placeholder = "اكتب إجابتك هنا ليراها الطالب...";
+        inpAns.value = q.answer || "";
+
+        const btnRow = document.createElement("div");
+        btnRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+
+        const btnSaveAns = document.createElement("button");
+        btnSaveAns.type = "button";
+        btnSaveAns.className = "btn-sm";
+        btnSaveAns.style.background = "var(--ok)";
+        btnSaveAns.textContent = "✅ حفظ ونشر الإجابة";
+        btnSaveAns.onclick = function () {
+          appState.qaList[idx].answer = inpAns.value.trim();
+          saveStateLocally();
+          renderQABoard();
+          alert("✅ تم نشر الإجابة بنجاح!");
+        };
+
+        const btnDelQ = document.createElement("button");
+        btnDelQ.type = "button";
+        btnDelQ.className = "btn-sm";
+        btnDelQ.style.background = "var(--err)";
+        btnDelQ.textContent = "🗑️ حذف السؤال";
+        btnDelQ.onclick = function () {
+          if (confirm("حذف هذا السؤال نهائياً؟")) {
+            appState.qaList.splice(idx, 1);
+            saveStateLocally();
+            renderAdminQA();
+            renderQABoard();
+          }
+        };
+
+        btnRow.appendChild(btnSaveAns);
+        btnRow.appendChild(btnDelQ);
+        box.appendChild(head);
+        box.appendChild(inpAns);
+        box.appendChild(btnRow);
+        container.appendChild(box);
+      });
+    }
+
+    function saveSheetUrl() {
+      appState.sheetCsvUrl = document.getElementById("sheet-url-input").value.trim();
+      saveStateLocally();
+      syncGoogleSheet();
+      alert("✅ تم حفظ رابط Google Sheet وجاري المزامنة.");
+    }
+function getDriveLinks(url) {
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        const id = match[1];
+        return {
+          viewUrl: "https://google.com" + id + "/view",
+          downloadUrl: "https://google.com" + id,
+          previewUrl: "https://google.com" + id + "/preview"
+        };
+      }
+      
+return { viewUrl: url, downloadUrl: url, previewUrl: url };
+    }
+    
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell); cell = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell); rows.push(row); row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+      return rows;
     }
 
     async function syncGoogleSheet() {
       const badge = document.getElementById("sync-badge");
-      if (!sheetCsvUrl) {
-        badge.textContent = "🟢 وضع محلي (غير مربوط بشيت)";
+      if (!appState.sheetCsvUrl) {
+        badge.textContent = "🟢 وضع مدمج";
         renderStudentView();
-        renderAdminItemsTable();
         return;
       }
-      badge.textContent = "⏳ جاري تحديث البيانات...";
+      badge.textContent = "⏳ جاري التحديث...";
       try {
-        const sep = sheetCsvUrl.includes("?") ? "&" : "?";
-        const res = await fetch(sheetCsvUrl + sep + "t=" + Date.now());
+        const sep = appState.sheetCsvUrl.includes("?") ? "&" : "?";
+        const res = await fetch(appState.sheetCsvUrl + sep + "t=" + Date.now());
         if (!res.ok) throw new Error("Fetch failed");
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
-        sheetItems = rows.slice(1).map(r => ({
-          grade: (r[0] || "").trim(),
-          type: (r[1] || "").trim(),
-          title: (r[2] || "").trim(),
-          url: (r[3] || "").trim(),
-          source: "sheet"
-        })).filter(item => item.title && item.url);
+        sheetItems = rows.slice(1).map(function (r) {
+          return {
+            grade: normalizeGrade(r[0]),
+            type: (r[1] || "").trim(),
+            title: (r[2] || "").trim(),
+            url: (r[3] || "").trim(),
+            track: resolveTrackName(r[4])
+          };
+        }).filter(function (item) { return item.title && item.url && isTrackVisible(item.track); });
 
-        const visibleCount = getVisibleSheetItems().length;
-        badge.textContent = "☁️ محدث تلقائياً (" + visibleCount + " عنصر)";
+        badge.textContent = "☁️ محدث تلقائياً (" + sheetItems.length + " عنصر)";
         renderStudentView();
-        renderAdminItemsTable();
       } catch (err) {
-        badge.textContent = "⚠️ تعذر الاتصال بـ Google Sheet";
+        badge.textContent = "⚠️ تعذر الاتصال بالشيت";
         renderStudentView();
-        renderAdminItemsTable();
       }
     }
 
-    document.getElementById("btn-student-enter").onclick = function () {
+    function enterStudentPortal() {
       const nameVal = document.getElementById("login-name").value.trim();
+      const trackVal = document.getElementById("login-track").value;
       const gradeVal = document.getElementById("login-grade").value;
-      if (!nameVal || !gradeVal) {
-        alert("يرجى كتابة اسمك واختيار الصف الدراسي أولاً!");
-        return;
-      }
-      currentStudent = { name: nameVal, grade: gradeVal };
-      localStorage.setItem("ash_last_student", JSON.stringify(currentStudent));
+
+      if (!nameVal) { alert("يرجى كتابة اسم الطالب أولاً!"); return; }
+      if (!trackVal || !isTrackVisible(trackVal)) { alert("يرجى اختيار الشعبة (المهنة) المتاحة!"); return; }
+      if (!gradeVal) { alert("يرجى اختيار الصف الدراسي!"); return; }
+
+      currentStudent = { name: nameVal, track: trackVal, grade: normalizeGrade(gradeVal) };
+      localStorage.setItem("ash_last_student_v7", JSON.stringify(currentStudent));
 
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("main-app").style.display = "block";
       document.getElementById("btn-logout").style.display = "inline-block";
 
       document.getElementById("disp-student-name").textContent = nameVal;
-      updateGradePills(gradeVal);
+      document.getElementById("disp-student-track").textContent = trackVal;
+      switchStudentGrade(currentStudent.grade);
       syncGoogleSheet();
       renderQABoard();
-    };
+    }
 
-    try {
-      const savedSession = JSON.parse(localStorage.getItem("ash_last_student") || "null");
-      if (savedSession && savedSession.name) {
-        document.getElementById("login-name").value = savedSession.name;
-        document.getElementById("login-grade").value = savedSession.grade;
-      }
-    } catch (e) {}
-
-    document.getElementById("btn-logout").onclick = function () {
+    function logoutStudent() {
+      closeExamViewer();
       document.getElementById("main-app").style.display = "none";
       document.getElementById("login-screen").style.display = "block";
       document.getElementById("btn-logout").style.display = "none";
-    };
+      populateTrackSelects();
+    }
 
-    function updateGradePills(grade) {
-      currentStudent.grade = grade;
-      document.getElementById("disp-student-grade").textContent = grade;
-      document.querySelectorAll(".grade-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.grade === grade);
+    function switchStudentGrade(grade) {
+      currentStudent.grade = normalizeGrade(grade);
+      document.getElementById("disp-student-grade").textContent = currentStudent.grade;
+      document.querySelectorAll(".grade-pill").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.grade === currentStudent.grade);
       });
       closeExamViewer();
       renderStudentView();
+      renderQABoard();
     }
 
-    document.querySelectorAll(".grade-pill").forEach(btn => {
-      btn.onclick = function () {
-        updateGradePills(this.dataset.grade);
-      };
-    });
+    function switchMainTab(tabName, btnEl) {
+      document.querySelectorAll(".main-tab").forEach(function (t) { t.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      activeTab = tabName;
+      closeExamViewer();
 
-    document.querySelectorAll(".main-tab").forEach(tab => {
-      tab.onclick = function () {
-        document.querySelectorAll(".main-tab").forEach(t => t.classList.remove("active"));
-        this.classList.add("active");
-        activeTab = this.dataset.tab;
-        closeExamViewer();
+      if (activeTab === "اسأل") {
+document.getElementById("content-section").classList.remove("active");
+        document.getElementById("qa-section").classList.add("active");
+        renderQABoard();
+      } else {
+        document.getElementById("qa-section").classList.remove("active");
+        document.getElementById("content-section").classList.add("active");
 
-        if (activeTab === "اسأل") {
-          document.getElementById("content-section").classList.remove("active");
-          document.getElementById("qa-section").classList.add("active");
-          renderQABoard();
-        } else {
-          document.getElementById("qa-section").classList.remove("active");
-          document.getElementById("content-section").classList.add("active");
+        const titlesMap = {
+          "مادة": ["📚 الكتب والمواد الدراسية (PDF)", "اسم الكتاب / المادة الدراسية"],
+          "ملخص": ["📝 الملخصات ومذكرات المراجعة", "اسم الملخص / المذكرة"],
+          "اختبار": ["⏱️ الاختبارات الإلكترونية المتاحة", "اسم الاختبار الإلكتروني"]
+        };
+        document.getElementById("section-heading").textContent = titlesMap[activeTab][0];
+        document.getElementById("col-item-title").textContent = titlesMap[activeTab][1];
+        renderStudentView();
+      }
+    }
 
-          const titlesMap = {
-            "مادة": ["📚 المواد الدراسية والكتب (PDF)", "اسم المادة الدراسية"],
-            "ملخص": ["📝 الملخصات ومذكرات المراجعة", "اسم الملخص / المذكرة"],
-            "اختبار": ["⏱️ الاختبارات الإلكترونية المتاحة", "اسم الاختبار الإلكتروني"]
-          };
-          document.getElementById("section-heading").textContent = titlesMap[activeTab][0];
-          document.getElementById("col-item-title").textContent = titlesMap[activeTab][1];
-          renderStudentView();
-        }
-      };
-    });
-
-    document.getElementById("search-input").oninput = renderStudentView;
-    document.getElementById("btn-sync-now").onclick = syncGoogleSheet;
-
-    // عرض الجداول للزائرين والطلاب بدون أي أزرار حذف نهائياً
     function renderStudentView() {
       const tbody = document.getElementById("content-tbody");
-      const query = document.getElementById("search-input").value.trim().toLowerCase();
-      const combined = [...customItems, ...getVisibleSheetItems()];
-
-      const filtered = combined.filter(item => {
-        const matchType = item.type.includes(activeTab);
-        const matchGrade = currentStudent.grade === "الكل" || item.grade === currentStudent.grade;
-        const matchQuery = !query || item.title.toLowerCase().includes(query) || item.grade.toLowerCase().includes(query);
-        return matchType && matchGrade && matchQuery;
-      });
-
       tbody.innerHTML = "";
-      if (filtered.length === 0) {
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = 4;
-        td.style.cssText = "text-align:center;padding:2rem;color:#64748b";
-        td.textContent = "لا توجد عناصر مضافة في قسم (" + activeTab + ") لـ (" + currentStudent.grade + ") حالياً.";
-        tr.appendChild(td);
-        tbody.appendChild(tr);
+
+      if (!isTrackVisible(currentStudent.track)) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#b91c1c;font-weight:bold">هذه الشعبة غير متاحة حالياً من قبل إدارة المنصة.</td></tr>';
         return;
       }
 
-      filtered.forEach((item, idx) => {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const combined = appState.items.concat(sheetItems);
+
+      const filtered = combined.filter(function (item) {
+        const itemTrack = resolveTrackName(item.track);
+        const matchTrack = itemTrack === currentStudent.track && isTrackVisible(itemTrack);
+        const matchGrade = normalizeGrade(item.grade) === currentStudent.grade;
+        const matchType = item.type && item.type.includes(activeTab);
+        const matchQuery = !query || item.title.toLowerCase().includes(query);
+        return matchTrack && matchGrade && matchType && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b">لا توجد عناصر مضافة في قسم (' + activeTab + ') لشعبة (' + currentStudent.track + ' - ' + currentStudent.grade + ') حالياً.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(function (item, idx) {
         const tr = document.createElement("tr");
-
-        const tdNum = document.createElement("td");
-        tdNum.textContent = String(idx + 1);
-        tr.appendChild(tdNum);
-
-        const tdGrade = document.createElement("td");
-        const spanBadge = document.createElement("span");
-        spanBadge.className = "badge";
-        spanBadge.textContent = item.grade || "عام";
-        tdGrade.appendChild(spanBadge);
-        tr.appendChild(tdGrade);
-
-        const tdTitle = document.createElement("td");
-        const strong = document.createElement("strong");
-        strong.textContent = item.title;
-        tdTitle.appendChild(strong);
-        tr.appendChild(tdTitle);
+        tr.innerHTML =
+          '<td>' + (idx + 1) + '</td>' +
+          '<td><span class="badge badge-track">' + resolveTrackName(item.track) + '</span></td>' +
+          '<td><span class="badge">' + normalizeGrade(item.grade) + '</span></td>' +
+          '<td><strong>' + item.title + '</strong></td>';
 
         const tdAct = document.createElement("td");
         const actWrap = document.createElement("div");
         actWrap.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
 
         if (activeTab === "اختبار") {
+          const links = getDriveLinks(item.url);
           const btnRun = document.createElement("button");
           btnRun.type = "button";
           btnRun.className = "btn-sm";
           btnRun.style.background = "var(--a)";
           btnRun.textContent = "✍️ أداء الاختبار";
-          btnRun.onclick = function () {
-            openExamViewer(item.title, item.url);
-          };
+          btnRun.onclick = function () { openExamViewer(item.title, links.previewUrl); };
           actWrap.appendChild(btnRun);
 
           const aExt = document.createElement("a");
@@ -1023,320 +883,107 @@
     }
 
     function openExamViewer(title, url) {
-      document.getElementById("table-container").style.display = "none";
+      document.getElementById("exam-viewer-title").textContent = "📝 اختبار: " + title;
+      document.getElementById("exam-frame").src = url;
       document.getElementById("exam-viewer").style.display = "block";
-      document.getElementById("exam-viewer-title").textContent = "⏱️ " + title;
-      document.getElementById("exam-iframe").src = url;
-      document.getElementById("exam-ext-btn").href = url;
+      document.getElementById("exam-viewer").scrollIntoView({ behavior: "smooth" });
     }
 
     function closeExamViewer() {
       document.getElementById("exam-viewer").style.display = "none";
-      document.getElementById("exam-iframe").src = "";
-      document.getElementById("table-container").style.display = "block";
+      document.getElementById("exam-frame").src = "";
     }
 
-    document.getElementById("btn-close-exam").onclick = closeExamViewer;
+    function submitStudentQA() {
+      const qText = document.getElementById("qa-question-inp").value.trim();
+      if (!qText) { alert("يرجى كتابة نص السؤال أولاً!"); return; }
+      if (!isTrackVisible(currentStudent.track)) return;
 
-    // قسم اسأل المعلم (عرض الأسئلة والإجابات للزائرين دون أزرار حذف)
-    function sendStudentQuestion(withWhatsApp) {
-      const qTxt = document.getElementById("student-q-input").value.trim();
-      if (!qTxt) {
-        alert("يرجى كتابة سؤالك أولاً!");
-        return;
-      }
-      const newQ = {
+      appState.qaList.unshift({
         id: Date.now(),
         student: currentStudent.name,
+        track: currentStudent.track,
         grade: currentStudent.grade,
-        question: qTxt,
+        question: qText,
         answer: ""
-      };
-      qaItems.unshift(newQ);
-      persistAllToBrowser();
-      document.getElementById("student-q-input").value = "";
+      });
+      saveStateLocally();
+      document.getElementById("qa-question-inp").value = "";
       renderQABoard();
       renderAdminQA();
-      alert("تم حفظ سؤالك في المنصة بنجاح، وسيقوم الأستاذ أشرف بالرد عليه!");
-
-      if (withWhatsApp) {
-        const msg = "سؤال جديد على المكتبة الرقمية%0Aالطالب: " + currentStudent.name + "%0Aالصف: " + currentStudent.grade + "%0Aالسؤال: " + qTxt;
-        window.open("https://wa.me/" + TEACHER_PHONE + "?text=" + msg, "_blank");
-      }
+      alert("✅ تم إرسال سؤالك بنجاح وسيظهر الرد هنا فور إجابة المعلم.");
     }
-
-    document.getElementById("btn-submit-question").onclick = function () { sendStudentQuestion(false); };
-    document.getElementById("btn-submit-wa").onclick = function () { sendStudentQuestion(true); };
 
     function renderQABoard() {
-      const board = document.getElementById("qa-list-board");
-      board.innerHTML = "";
-      if (qaItems.length === 0) {
-        board.innerHTML = '<p style="color:#64748b">لا توجد أسئلة مطروحة حتى الآن. كن أول من يسأل!</p>';
+      const list = document.getElementById("student-qa-list");
+      list.innerHTML = "";
+      if (!isTrackVisible(currentStudent.track)) return;
+
+      const filteredQA = appState.qaList.filter(function (q) {
+        return resolveTrackName(q.track) === currentStudent.track && normalizeGrade(q.grade) === currentStudent.grade;
+      });
+
+      if (filteredQA.length === 0) {
+        list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:1.5rem">لا توجد أسئلة منشورة لشعبة (' + currentStudent.track + ' - ' + currentStudent.grade + ') حتى الآن. كن أول من يسأل!</p>';
         return;
       }
-      qaItems.forEach(item => {
+
+      filteredQA.forEach(function (q) {
         const card = document.createElement("div");
-        card.className = "qa-card" + (item.answer ? "" : " qa-pending");
+        card.className = "qa-card";
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">' +
+          '<strong>👤 ' + q.student + '</strong>' +
+          '<div><span class="badge badge-track">' + resolveTrackName(q.track) + '</span> <span class="badge">' + normalizeGrade(q.grade) + '</span></div>' +
+          '</div>' +
+          '<p style="color:var(--p);font-weight:500">❓ ' + q.question + '</p>';
 
-        const header = document.createElement("div");
-        header.className = "qa-header-row";
-        const stStrong = document.createElement("strong");
-        stStrong.textContent = "👤 " + item.student + " (" + item.grade + "):";
-        header.appendChild(stStrong);
-        card.appendChild(header);
-
-        const qP = document.createElement("p");
-        qP.style.margin = "6px 0";
-        qP.textContent = item.question;
-        card.appendChild(qP);
-
-        const ansDiv = document.createElement("div");
-        ansDiv.className = "qa-ans";
-        if (item.answer) {
-          ansDiv.textContent = "👨‍🏫 إجابة أ/ أشرف عبد العزيز: " + item.answer;
+        if (q.answer) {
+          const ans = document.createElement("div");
+          ans.className = "qa-answer";
+          ans.innerHTML = '<strong>✍️ رد أ/ أشرف عبد العزيز:</strong> ' + q.answer;
+          card.appendChild(ans);
         } else {
-          ansDiv.style.color = "var(--a)";
-          ansDiv.textContent = "⏳ في انتظار رد الأستاذ أشرف عبد العزيز...";
+          const wait = document.createElement("small");
+          wait.style.cssText = "display:block;margin-top:6px;color:var(--a);font-weight:bold";
+          wait.textContent = "⏳ في انتظار رد المعلم...";
+          card.appendChild(wait);
         }
-        card.appendChild(ansDiv);
-        board.appendChild(card);
+        list.appendChild(card);
       });
     }
 
-    // ================= لوحة تحكم وإعدادات المعلم =================
-    document.getElementById("btn-open-admin").onclick = function () {
-      const pass = prompt("أدخل كلمة مرور مسئول المنصة (أ/ أشرف):");
-      if (pass === ADMIN_PASS) {
-        document.getElementById("admin-panel").style.display = "block";
-        document.getElementById("adm-sheet-url").value = sheetCsvUrl;
-        if (sheetItems.length === 0 && sheetCsvUrl) {
-          syncGoogleSheet();
-        } else {
-          renderAdminItemsTable();
-        }
-        renderAdminQA();
-      } else if (pass !== null) {
-        alert("كلمة المرور غير صحيحة!");
-      }
-    };
+    function exportFinalHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const modalEl = clone.querySelector("#pass-modal");
+      if (modalEl) modalEl.style.display = "none";
+      const adminEl = clone.querySelector("#admin-panel");
+      if (adminEl) adminEl.style.display = "none";
+      const loginEl = clone.querySelector("#login-screen");
+      if (loginEl) loginEl.style.display = "block";
+      const mainEl = clone.querySelector("#main-app");
+      if (mainEl) mainEl.style.display = "none";
+      const logoutEl = clone.querySelector("#btn-logout");
+      if (logoutEl) logoutEl.style.display = "none";
 
-    document.getElementById("btn-close-admin").onclick = function () {
-      document.getElementById("admin-panel").style.display = "none";
-    };
-
-    document.querySelectorAll(".admin-tab").forEach(btn => {
-      btn.onclick = function () {
-        document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
-        this.classList.add("active");
-        document.getElementById(this.dataset.admintab).classList.add("active");
-        if (this.dataset.admintab === "adm-manage") renderAdminItemsTable();
-        if (this.dataset.admintab === "adm-qa") renderAdminQA();
-      };
-    });
-
-    // إضافة مادة / ملخص / اختبار
-    document.getElementById("btn-add-item").onclick = function () {
-      const type = document.getElementById("adm-type").value;
-      const grade = document.getElementById("adm-grade").value;
-      const title = document.getElementById("adm-title").value.trim();
-      const url = document.getElementById("adm-url").value.trim();
-
-      if (!title || !url) {
-        alert("يرجى إدخال العنوان والرابط!");
-        return;
-      }
-      customItems.unshift({
-        id: Date.now(),
-        type: type,
-        grade: grade,
-        title: title,
-        url: url,
-        source: "local"
-      });
-      persistAllToBrowser();
-      document.getElementById("adm-title").value = "";
-      document.getElementById("adm-url").value = "";
-      renderAdminItemsTable();
-      renderStudentView();
-      alert("تمت إضافة (" + title + ") وحفظها في المنصة تلقائياً!");
-    };
-
-    document.getElementById("adm-filter-type").onchange = renderAdminItemsTable;
-    document.getElementById("adm-filter-grade").onchange = renderAdminItemsTable;
-
-    document.getElementById("btn-restore-hidden").onclick = function () {
-      if (hiddenSheetKeys.length === 0) {
-        alert("لا توجد عناصر محذوفة من Google Sheet لاستعادتها.");
-        return;
-      }
-      if (confirm("هل تريد استعادة جميع العناصر المحذوفة من Google Sheet (" + hiddenSheetKeys.length + " عنصر)؟")) {
-        hiddenSheetKeys = [];
-        persistAllToBrowser();
-        renderAdminItemsTable();
-        renderStudentView();
-        document.getElementById("sync-badge").textContent = "☁️ محدث تلقائياً (" + getVisibleSheetItems().length + " عنصر)";
-      }
-    };
-
-    // جدول إدارة وحذف جميع العناصر (محصور داخل إعدادات المعلم فقط)
-    function renderAdminItemsTable() {
-      const tbody = document.getElementById("adm-items-tbody");
-      const fType = document.getElementById("adm-filter-type").value;
-      const fGrade = document.getElementById("adm-filter-grade").value;
-
-      const allCombined = [...customItems, ...getVisibleSheetItems()].filter(item => {
-        const matchT = fType === "الكل" || item.type.includes(fType);
-        const matchG = fGrade === "الكل" || item.grade === fGrade;
-        return matchT && matchG;
-      });
-
-      tbody.innerHTML = "";
-      if (allCombined.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:1.2rem">لا توجد مواد أو ملخصات أو اختبارات مطابقة للعرض حالياً.</td></tr>';
-        return;
+      appState.adminPass = ADMIN_PASSWORD;
+      const dataScript = clone.querySelector("#embedded-data");
+      if (dataScript) {
+        dataScript.textContent = "\n  " + JSON.stringify(appState, null, 2) + "\n  ";
       }
 
-      allCombined.forEach((item, idx) => {
-        const tr = document.createElement("tr");
-
-        const tdNum = document.createElement("td");
-        tdNum.textContent = String(idx + 1);
-        tr.appendChild(tdNum);
-
-        const tdType = document.createElement("td");
-        const spType = document.createElement("span");
-        spType.className = "badge";
-        spType.textContent = item.type;
-        tdType.appendChild(spType);
-        tr.appendChild(tdType);
-
-        const tdGrade = document.createElement("td");
-        tdGrade.textContent = item.grade;
-        tr.appendChild(tdGrade);
-
-        const tdTitle = document.createElement("td");
-        const strong = document.createElement("strong");
-        strong.textContent = item.title;
-        tdTitle.appendChild(strong);
-        tr.appendChild(tdTitle);
-
-        const tdSrc = document.createElement("td");
-        const spSrc = document.createElement("span");
-        spSrc.className = "badge " + (item.source === "local" ? "badge-local" : "badge-sheet");
-        spSrc.textContent = item.source === "local" ? "إضافة يدوية" : "Google Sheet";
-        tdSrc.appendChild(spSrc);
-        tr.appendChild(tdSrc);
-
-        const tdDel = document.createElement("td");
-        const btnDel = document.createElement("button");
-        btnDel.type = "button";
-        btnDel.className = "btn-sm";
-        btnDel.style.background = "var(--err)";
-        btnDel.textContent = "🗑️ حذف";
-        btnDel.onclick = function () {
-          deleteAnyItem(item);
-        };
-        tdDel.appendChild(btnDel);
-        tr.appendChild(tdDel);
-
-        tbody.appendChild(tr);
-      });
-    }
-
-    // حفظ رابط Google Sheet
-    document.getElementById("btn-save-sheet").onclick = function () {
-      sheetCsvUrl = document.getElementById("adm-sheet-url").value.trim();
-      persistAllToBrowser();
-      syncGoogleSheet();
-      alert("تم حفظ رابط Google Sheet وتحديث البيانات!");
-    };
-
-    // الرد على أسئلة الطلاب أو حذفها (محصور داخل إعدادات المعلم فقط)
-    function renderAdminQA() {
-      const container = document.getElementById("adm-qa-container");
-      container.innerHTML = "";
-      if (qaItems.length === 0) {
-        container.innerHTML = '<p style="color:#64748b">لا توجد أسئلة من الطلاب حتى الآن.</p>';
-        return;
-      }
-      qaItems.forEach((item) => {
-        const box = document.createElement("div");
-        box.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;background:#f8fafc";
-
-        const info = document.createElement("div");
-        const headerStrong = document.createElement("strong");
-        headerStrong.textContent = "👤 " + item.student + " (" + item.grade + "):";
-        const qText = document.createElement("p");
-        qText.style.cssText = "margin:4px 0;color:#0f172a";
-        qText.textContent = item.question;
-        info.appendChild(headerStrong);
-        info.appendChild(qText);
-        box.appendChild(info);
-
-        const ansInp = document.createElement("input");
-        ansInp.type = "text";
-        ansInp.className = "inp";
-        ansInp.style.marginBottom = "8px";
-        ansInp.placeholder = "اكتب إجابتك هنا ليراها الطالب...";
-        ansInp.value = item.answer || "";
-        box.appendChild(ansInp);
-
-        const btnRow = document.createElement("div");
-        btnRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
-
-        const btnSaveAns = document.createElement("button");
-        btnSaveAns.type = "button";
-        btnSaveAns.className = "btn-sm";
-        btnSaveAns.style.background = "var(--ok)";
-        btnSaveAns.textContent = "✅ حفظ ونشر الإجابة";
-        btnSaveAns.onclick = function () {
-          item.answer = ansInp.value.trim();
-          persistAllToBrowser();
-          renderQABoard();
-          alert("تم نشر الإجابة في صفحة الطلاب وحفظها تلقائياً!");
-        };
-        btnRow.appendChild(btnSaveAns);
-
-        const btnDelQ = document.createElement("button");
-        btnDelQ.type = "button";
-        btnDelQ.className = "btn-sm";
-        btnDelQ.style.background = "var(--err)";
-        btnDelQ.textContent = "🗑️ حذف السؤال";
-        btnDelQ.onclick = function () {
-          deleteQuestionById(item.id);
-        };
-        btnRow.appendChild(btnDelQ);
-
-        box.appendChild(btnRow);
-        container.appendChild(box);
-      });
-    }
-
-    // تصدير نسخة HTML محدثة بالكامل لرفعها على GitHub عند الرغبة
-    document.getElementById("btn-export-html").onclick = function () {
-      const wasAdminOpen = document.getElementById("admin-panel").style.display === "block";
-      document.getElementById("admin-panel").style.display = "none";
-
-      let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      if (wasAdminOpen) document.getElementById("admin-panel").style.display = "block";
-
-      const newState = {
-        sheetCsvUrl: sheetCsvUrl,
-        customItems: customItems,
-        hiddenSheetKeys: hiddenSheetKeys,
-        qaItems: qaItems
-      };
-
-      const replacement = "/*_PERSISTENT_STATE_START_*/\n    let SAVED_STATE = " + JSON.stringify(newState) + ";\n    /*_PERSISTENT_STATE_END_*/";
-      fullHtml = fullHtml.replace(/\/\*_PERSISTENT_STATE_START_\*\/[\s\S]*?\/\*_PERSISTENT_STATE_END_\*\//, replacement);
-
+      const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([fullHtml], { type: "text/html;charset=utf-8" }));
+      a.href = URL.createObjectURL(blob);
       a.download = "index.html";
+      document.body.appendChild(a);
       a.click();
-    };
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+
+    initData();
   </script>
 </body>
 </html>
