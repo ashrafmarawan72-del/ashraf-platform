@@ -472,7 +472,7 @@
 
   <div class="container">
 
-    <!-- لوحة تحكم وإعدادات المعلم -->
+    <!-- لوحة تحكم وإعدادات المعلم (صلاحيات الإضافة والحذف والرد محصورة هنا فقط) -->
     <div id="admin-panel">
       <div class="admin-header">
         <div>
@@ -603,7 +603,7 @@
       <button type="button" class="btn" id="btn-student-enter">🚀 دخول المكتبة الرقمية</button>
     </div>
 
-    <!-- واجهة المنصة بعد تسجيل الدخول -->
+    <!-- واجهة الزائرين والطلاب (للعرض والتحميل والأداء فقط دون أي أزرار حذف) -->
     <div id="main-app">
       <div class="user-bar">
         <div>
@@ -647,7 +647,7 @@
                 <th style="width:60px">م</th>
                 <th style="width:140px">الصف الدراسي</th>
                 <th id="col-item-title">اسم المادة الدراسية</th>
-                <th id="col-item-actions" style="width:260px">الإجراءات</th>
+                <th style="width:230px">الإجراءات</th>
               </tr>
             </thead>
             <tbody id="content-tbody"></tbody>
@@ -716,7 +716,6 @@
     let hiddenSheetKeys = [];
     let qaItems = [];
     let sheetItems = [];
-    let isAdminUnlocked = false;
 
     try {
       const storedItems = localStorage.getItem("ash_lib_items");
@@ -928,6 +927,7 @@
     document.getElementById("search-input").oninput = renderStudentView;
     document.getElementById("btn-sync-now").onclick = syncGoogleSheet;
 
+    // عرض الجداول للزائرين والطلاب بدون أي أزرار حذف نهائياً
     function renderStudentView() {
       const tbody = document.getElementById("content-tbody");
       const query = document.getElementById("search-input").value.trim().toLowerCase();
@@ -1016,19 +1016,6 @@
           actWrap.appendChild(aDown);
         }
 
-        // زر الحذف يظهر للمسئول عند تفعيل وضع الإدارة
-        if (isAdminUnlocked) {
-          const btnDel = document.createElement("button");
-          btnDel.type = "button";
-          btnDel.className = "btn-sm";
-          btnDel.style.background = "var(--err)";
-          btnDel.textContent = "🗑️ حذف";
-          btnDel.onclick = function () {
-            deleteAnyItem(item);
-          };
-          actWrap.appendChild(btnDel);
-        }
-
         tdAct.appendChild(actWrap);
         tr.appendChild(tdAct);
         tbody.appendChild(tr);
@@ -1051,7 +1038,7 @@
 
     document.getElementById("btn-close-exam").onclick = closeExamViewer;
 
-    // قسم اسأل المعلم
+    // قسم اسأل المعلم (عرض الأسئلة والإجابات للزائرين دون أزرار حذف)
     function sendStudentQuestion(withWhatsApp) {
       const qTxt = document.getElementById("student-q-input").value.trim();
       if (!qTxt) {
@@ -1097,20 +1084,6 @@
         const stStrong = document.createElement("strong");
         stStrong.textContent = "👤 " + item.student + " (" + item.grade + "):";
         header.appendChild(stStrong);
-
-        // زر حذف السؤال يظهر للمسئول عند فتح الإعدادات
-        if (isAdminUnlocked) {
-          const btnDelQ = document.createElement("button");
-          btnDelQ.type = "button";
-          btnDelQ.className = "btn-sm";
-          btnDelQ.style.background = "var(--err)";
-          btnDelQ.textContent = "🗑️ حذف السؤال";
-          btnDelQ.onclick = function () {
-            deleteQuestionById(item.id);
-          };
-          header.appendChild(btnDelQ);
-        }
-
         card.appendChild(header);
 
         const qP = document.createElement("p");
@@ -1133,21 +1106,16 @@
 
     // ================= لوحة تحكم وإعدادات المعلم =================
     document.getElementById("btn-open-admin").onclick = function () {
-      if (isAdminUnlocked) {
-        document.getElementById("admin-panel").style.display = "block";
-        renderAdminItemsTable();
-        renderAdminQA();
-        return;
-      }
       const pass = prompt("أدخل كلمة مرور مسئول المنصة (أ/ أشرف):");
       if (pass === ADMIN_PASS) {
-        isAdminUnlocked = true;
         document.getElementById("admin-panel").style.display = "block";
         document.getElementById("adm-sheet-url").value = sheetCsvUrl;
-        renderAdminItemsTable();
+        if (sheetItems.length === 0 && sheetCsvUrl) {
+          syncGoogleSheet();
+        } else {
+          renderAdminItemsTable();
+        }
         renderAdminQA();
-        renderStudentView();
-        renderQABoard();
       } else if (pass !== null) {
         alert("كلمة المرور غير صحيحة!");
       }
@@ -1212,7 +1180,7 @@
       }
     };
 
-    // جدول إدارة وحذف جميع العناصر (المحلية + Google Sheet)
+    // جدول إدارة وحذف جميع العناصر (محصور داخل إعدادات المعلم فقط)
     function renderAdminItemsTable() {
       const tbody = document.getElementById("adm-items-tbody");
       const fType = document.getElementById("adm-filter-type").value;
@@ -1285,7 +1253,7 @@
       alert("تم حفظ رابط Google Sheet وتحديث البيانات!");
     };
 
-    // الرد على أسئلة الطلاب أو حذفها من لوحة المعلم
+    // الرد على أسئلة الطلاب أو حذفها (محصور داخل إعدادات المعلم فقط)
     function renderAdminQA() {
       const container = document.getElementById("adm-qa-container");
       container.innerHTML = "";
