@@ -736,7 +736,9 @@
             url: (r[3] || "").trim(),
             track: resolveTrackName(r[4])
           };
-        }).filter(function (item) { return item.title && item.url && isTrackVisible(item.track); });
+        }).filter(function (item) {
+          return item.title && item.url && isTrackVisible(item.track);
+        });
 
         badge.textContent = "☁️ محدث تلقائياً (" + sheetItems.length + " عنصر)";
         renderStudentView();
