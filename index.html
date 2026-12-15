@@ -662,13 +662,14 @@
       });
     }
 
-    function saveSheetUrl() {
+     function saveSheetUrl() {
       appState.sheetCsvUrl = document.getElementById("sheet-url-input").value.trim();
       saveStateLocally();
       syncGoogleSheet();
       alert("✅ تم حفظ رابط Google Sheet وجاري المزامنة.");
     }
-function getDriveLinks(url) {
+
+    function getDriveLinks(url) {
       const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (match && match[1]) {
         const id = match[1];
@@ -678,10 +679,9 @@ function getDriveLinks(url) {
           previewUrl: "https://google.com" + id + "/preview"
         };
       }
-      
-return { viewUrl: url, downloadUrl: url, previewUrl: url };
+      return { viewUrl: url, downloadUrl: url, previewUrl: url };
     }
-    
+
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = "", inQuotes = false;
@@ -698,7 +698,6 @@ return { viewUrl: url, downloadUrl: url, previewUrl: url };
       if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
       return rows;
     }
-
     async function syncGoogleSheet() {
       const badge = document.getElementById("sync-badge");
       if (!appState.sheetCsvUrl) {
