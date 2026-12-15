@@ -200,6 +200,10 @@
       gap: 4px;
     }
 
+    .btn-sm:hover {
+      opacity: 0.9;
+    }
+
     .admin-tabs {
       display: flex;
       gap: 6px;
@@ -386,6 +390,16 @@
       color: var(--p);
     }
 
+    .badge-sheet {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-local {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     /* عارض الاختبار المدمج */
     #exam-viewer {
       display: none;
@@ -417,6 +431,14 @@
       background: #fffbeb;
       border-color: #fde68a;
       border-right-color: var(--a);
+    }
+
+    .qa-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .qa-ans {
@@ -455,7 +477,7 @@
       <div class="admin-header">
         <div>
           <h3 style="color:var(--p)">⚙️ إعدادات المنصة ولوحة تحكم أ/ أشرف عبد العزيز</h3>
-          <span style="font-size:0.85rem;color:#92400e">يتم حفظ جميع الإضافات والتعديلات تلقائياً ويمكنك تصدير نسخة محدثة بضغطة زر</span>
+          <span style="font-size:0.85rem;color:#92400e">يتم حفظ جميع الإضافات والتعديلات والحذف تلقائياً، ويمكنك تصدير نسخة محدثة بضغطة زر</span>
         </div>
         <div class="admin-actions-bar">
           <button type="button" class="btn-sm" style="background:var(--ok)" id="btn-export-html">💾 حفظ وتصدير المنصة المحدثة (index.html)</button>
@@ -465,9 +487,9 @@
 
       <div class="admin-tabs">
         <button type="button" class="admin-tab active" data-admintab="adm-add">➕ إضافة (مادة / ملخص / اختبار)</button>
-        <button type="button" class="admin-tab" data-admintab="adm-manage">📋 إدارة المحتوى المضاف</button>
+        <button type="button" class="admin-tab" data-admintab="adm-manage">🗑️ إدارة وحذف المحتوى (مواد / ملخصات / اختبارات)</button>
         <button type="button" class="admin-tab" data-admintab="adm-sheet">☁️ ربط Google Sheet</button>
-        <button type="button" class="admin-tab" data-admintab="adm-qa">💬 أسئلة الطلاب والرد عليها</button>
+        <button type="button" class="admin-tab" data-admintab="adm-qa">💬 أسئلة الطلاب (رد / حذف)</button>
       </div>
 
       <!-- 1. إضافة مادة أو ملخص أو اختبار منفصل -->
@@ -504,18 +526,36 @@
         <button type="button" class="btn" style="background:var(--ok)" id="btn-add-item">➕ إضافة وحفظ في المنصة فوراً</button>
       </div>
 
-      <!-- 2. إدارة المحتوى المضاف محلياً -->
+      <!-- 2. إدارة وحذف جميع المحتويات (المحلية + المجلوبة من Google Sheet) -->
       <div id="adm-manage" class="admin-section">
-        <h4 style="color:var(--p);margin-bottom:8px">المواد والملخصات والاختبارات المضافة من الإعدادات:</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h4 style="color:var(--p)">إدارة وحذف المواد والملخصات والاختبارات:</h4>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <select id="adm-filter-type" class="inp" style="margin:0;padding:6px 10px;width:auto">
+              <option value="الكل">كل الأنواع</option>
+              <option value="مادة">المواد الدراسية فقط</option>
+              <option value="ملخص">الملخصات فقط</option>
+              <option value="اختبار">الاختبارات فقط</option>
+            </select>
+            <select id="adm-filter-grade" class="inp" style="margin:0;padding:6px 10px;width:auto">
+              <option value="الكل">كل الصفوف</option>
+              <option value="الصف الأول">الصف الأول</option>
+              <option value="الصف الثاني">الصف الثاني</option>
+              <option value="الصف الثالث">الصف الثالث</option>
+            </select>
+            <button type="button" class="btn-sm" style="background:var(--s)" id="btn-restore-hidden" title="استعادة العناصر المحذوفة من Google Sheet">♻️ استعادة المحذوف من الشيت</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>م</th>
-                <th>النوع</th>
-                <th>الصف الدراسي</th>
+                <th style="width:50px">م</th>
+                <th style="width:100px">النوع</th>
+                <th style="width:130px">الصف الدراسي</th>
                 <th>العنوان</th>
-                <th>حذف</th>
+                <th style="width:110px">المصدر</th>
+                <th style="width:90px">إجراء</th>
               </tr>
             </thead>
             <tbody id="adm-items-tbody"></tbody>
@@ -534,9 +574,9 @@
         <button type="button" class="btn" style="background:var(--p)" id="btn-save-sheet">🔗 حفظ الرابط وتحديث البيانات من السحابة</button>
       </div>
 
-      <!-- 4. الرد على أسئلة الطلاب -->
+      <!-- 4. الرد على أسئلة الطلاب وحذفها -->
       <div id="adm-qa" class="admin-section">
-        <h4 style="color:var(--p);margin-bottom:8px">💬 أسئلة الطلاب الواردة للمنصة (اكتب الإجابة وانشرها):</h4>
+        <h4 style="color:var(--p);margin-bottom:8px">💬 أسئلة الطلاب الواردة للمنصة (اكتب الإجابة وانشرها أو احذف السؤال):</h4>
         <div id="adm-qa-container"></div>
       </div>
     </div>
@@ -607,7 +647,7 @@
                 <th style="width:60px">م</th>
                 <th style="width:140px">الصف الدراسي</th>
                 <th id="col-item-title">اسم المادة الدراسية</th>
-                <th style="width:230px">الإجراءات</th>
+                <th id="col-item-actions" style="width:260px">الإجراءات</th>
               </tr>
             </thead>
             <tbody id="content-tbody"></tbody>
@@ -658,6 +698,7 @@
     let SAVED_STATE = {
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM-v4WkikSbkrDnhNhQZ49xDpFVpCAae5YE8_pfDZutLxgn-yVaKK0kbzVvxgrjg/pub?gid=22800897&single=true&output=csv",
       customItems: [],
+      hiddenSheetKeys: [],
       qaItems: [
         {
           id: 1,
@@ -670,32 +711,40 @@
     };
     /*_PERSISTENT_STATE_END_*/
 
-    // تحميل البيانات المحفوظة تلقائياً في المتصفح ودمجها مع البيانات المدمجة في الملف
     let sheetCsvUrl = localStorage.getItem("ash_lib_csv") || SAVED_STATE.sheetCsvUrl;
     let customItems = [];
+    let hiddenSheetKeys = [];
     let qaItems = [];
     let sheetItems = [];
+    let isAdminUnlocked = false;
 
     try {
       const storedItems = localStorage.getItem("ash_lib_items");
       customItems = storedItems ? JSON.parse(storedItems) : (SAVED_STATE.customItems || []);
+      const storedHidden = localStorage.getItem("ash_lib_hidden_sheet");
+      hiddenSheetKeys = storedHidden ? JSON.parse(storedHidden) : (SAVED_STATE.hiddenSheetKeys || []);
       const storedQa = localStorage.getItem("ash_lib_qa");
       qaItems = storedQa ? JSON.parse(storedQa) : (SAVED_STATE.qaItems || []);
     } catch (e) {
       customItems = SAVED_STATE.customItems || [];
+      hiddenSheetKeys = SAVED_STATE.hiddenSheetKeys || [];
       qaItems = SAVED_STATE.qaItems || [];
     }
 
     function persistAllToBrowser() {
       localStorage.setItem("ash_lib_csv", sheetCsvUrl);
       localStorage.setItem("ash_lib_items", JSON.stringify(customItems));
+      localStorage.setItem("ash_lib_hidden_sheet", JSON.stringify(hiddenSheetKeys));
       localStorage.setItem("ash_lib_qa", JSON.stringify(qaItems));
+    }
+
+    function makeSheetKey(item) {
+      return [item.grade, item.type, item.title, item.url].join("||");
     }
 
     let currentStudent = { name: "", grade: "الصف الأول" };
     let activeTab = "مادة";
 
-    // استخراج روابط جوجل درايف للعرض والتنزيل المباشر
     function getDriveLinks(url) {
       const cleanUrl = (url || "").trim();
       const match = cleanUrl.match(/[-\w]{25,}/);
@@ -709,7 +758,6 @@
       return { viewUrl: cleanUrl, downloadUrl: cleanUrl };
     }
 
-    // قارئ CSV قياسي خالٍ من أخطاء الأسطر
     function parseCSV(text) {
       const rows = [];
       let row = [], col = "", inQuotes = false;
@@ -740,12 +788,37 @@
       return rows;
     }
 
-    // جلب البيانات من Google Sheet ومزامنتها
+    function getVisibleSheetItems() {
+      return sheetItems.filter(item => !hiddenSheetKeys.includes(makeSheetKey(item)));
+    }
+
+    function deleteAnyItem(item) {
+      if (!confirm("هل أنت متأكد من حذف (" + item.title + ") نهائياً؟")) return;
+      if (item.source === "local") {
+        customItems = customItems.filter(x => x.id !== item.id);
+      } else {
+        const key = makeSheetKey(item);
+        if (!hiddenSheetKeys.includes(key)) hiddenSheetKeys.push(key);
+      }
+      persistAllToBrowser();
+      renderAdminItemsTable();
+      renderStudentView();
+    }
+
+    function deleteQuestionById(qId) {
+      if (!confirm("هل أنت متأكد من حذف هذا السؤال؟")) return;
+      qaItems = qaItems.filter(q => q.id !== qId);
+      persistAllToBrowser();
+      renderAdminQA();
+      renderQABoard();
+    }
+
     async function syncGoogleSheet() {
       const badge = document.getElementById("sync-badge");
       if (!sheetCsvUrl) {
         badge.textContent = "🟢 وضع محلي (غير مربوط بشيت)";
         renderStudentView();
+        renderAdminItemsTable();
         return;
       }
       badge.textContent = "⏳ جاري تحديث البيانات...";
@@ -764,15 +837,17 @@
           source: "sheet"
         })).filter(item => item.title && item.url);
 
-        badge.textContent = "☁️ محدث تلقائياً (" + sheetItems.length + " عنصر)";
+        const visibleCount = getVisibleSheetItems().length;
+        badge.textContent = "☁️ محدث تلقائياً (" + visibleCount + " عنصر)";
         renderStudentView();
+        renderAdminItemsTable();
       } catch (err) {
         badge.textContent = "⚠️ تعذر الاتصال بـ Google Sheet";
         renderStudentView();
+        renderAdminItemsTable();
       }
     }
 
-    // دخول الطالب للمكتبة الرقمية
     document.getElementById("btn-student-enter").onclick = function () {
       const nameVal = document.getElementById("login-name").value.trim();
       const gradeVal = document.getElementById("login-grade").value;
@@ -793,7 +868,6 @@
       renderQABoard();
     };
 
-    // استرجاع آخر جلسة طالب تلقائياً إن وجدت
     try {
       const savedSession = JSON.parse(localStorage.getItem("ash_last_student") || "null");
       if (savedSession && savedSession.name) {
@@ -808,7 +882,6 @@
       document.getElementById("btn-logout").style.display = "none";
     };
 
-    // التقسيم الذكي وتبديل الصفوف
     function updateGradePills(grade) {
       currentStudent.grade = grade;
       document.getElementById("disp-student-grade").textContent = grade;
@@ -825,7 +898,6 @@
       };
     });
 
-    // التبديل بين الأقسام المنفصلة (المواد / الملخصات / الاختبارات / اسأل المعلم)
     document.querySelectorAll(".main-tab").forEach(tab => {
       tab.onclick = function () {
         document.querySelectorAll(".main-tab").forEach(t => t.classList.remove("active"));
@@ -859,7 +931,7 @@
     function renderStudentView() {
       const tbody = document.getElementById("content-tbody");
       const query = document.getElementById("search-input").value.trim().toLowerCase();
-      const combined = [...customItems, ...sheetItems];
+      const combined = [...customItems, ...getVisibleSheetItems()];
 
       const filtered = combined.filter(item => {
         const matchType = item.type.includes(activeTab);
@@ -944,6 +1016,19 @@
           actWrap.appendChild(aDown);
         }
 
+        // زر الحذف يظهر للمسئول عند تفعيل وضع الإدارة
+        if (isAdminUnlocked) {
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn-sm";
+          btnDel.style.background = "var(--err)";
+          btnDel.textContent = "🗑️ حذف";
+          btnDel.onclick = function () {
+            deleteAnyItem(item);
+          };
+          actWrap.appendChild(btnDel);
+        }
+
         tdAct.appendChild(actWrap);
         tr.appendChild(tdAct);
         tbody.appendChild(tr);
@@ -1008,9 +1093,24 @@
         card.className = "qa-card" + (item.answer ? "" : " qa-pending");
 
         const header = document.createElement("div");
+        header.className = "qa-header-row";
         const stStrong = document.createElement("strong");
         stStrong.textContent = "👤 " + item.student + " (" + item.grade + "):";
         header.appendChild(stStrong);
+
+        // زر حذف السؤال يظهر للمسئول عند فتح الإعدادات
+        if (isAdminUnlocked) {
+          const btnDelQ = document.createElement("button");
+          btnDelQ.type = "button";
+          btnDelQ.className = "btn-sm";
+          btnDelQ.style.background = "var(--err)";
+          btnDelQ.textContent = "🗑️ حذف السؤال";
+          btnDelQ.onclick = function () {
+            deleteQuestionById(item.id);
+          };
+          header.appendChild(btnDelQ);
+        }
+
         card.appendChild(header);
 
         const qP = document.createElement("p");
@@ -1033,12 +1133,21 @@
 
     // ================= لوحة تحكم وإعدادات المعلم =================
     document.getElementById("btn-open-admin").onclick = function () {
+      if (isAdminUnlocked) {
+        document.getElementById("admin-panel").style.display = "block";
+        renderAdminItemsTable();
+        renderAdminQA();
+        return;
+      }
       const pass = prompt("أدخل كلمة مرور مسئول المنصة (أ/ أشرف):");
       if (pass === ADMIN_PASS) {
+        isAdminUnlocked = true;
         document.getElementById("admin-panel").style.display = "block";
         document.getElementById("adm-sheet-url").value = sheetCsvUrl;
         renderAdminItemsTable();
         renderAdminQA();
+        renderStudentView();
+        renderQABoard();
       } else if (pass !== null) {
         alert("كلمة المرور غير صحيحة!");
       }
@@ -1054,6 +1163,8 @@
         document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
         this.classList.add("active");
         document.getElementById(this.dataset.admintab).classList.add("active");
+        if (this.dataset.admintab === "adm-manage") renderAdminItemsTable();
+        if (this.dataset.admintab === "adm-qa") renderAdminQA();
       };
     });
 
@@ -1084,16 +1195,72 @@
       alert("تمت إضافة (" + title + ") وحفظها في المنصة تلقائياً!");
     };
 
-    function renderAdminItemsTable() {
-      const tbody = document.getElementById("adm-items-tbody");
-      tbody.innerHTML = "";
-      if (customItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:1rem">لا توجد إضافات محلية بعد (يتم عرض محتوى Google Sheet تلقائياً).</td></tr>';
+    document.getElementById("adm-filter-type").onchange = renderAdminItemsTable;
+    document.getElementById("adm-filter-grade").onchange = renderAdminItemsTable;
+
+    document.getElementById("btn-restore-hidden").onclick = function () {
+      if (hiddenSheetKeys.length === 0) {
+        alert("لا توجد عناصر محذوفة من Google Sheet لاستعادتها.");
         return;
       }
-      customItems.forEach((item, idx) => {
+      if (confirm("هل تريد استعادة جميع العناصر المحذوفة من Google Sheet (" + hiddenSheetKeys.length + " عنصر)؟")) {
+        hiddenSheetKeys = [];
+        persistAllToBrowser();
+        renderAdminItemsTable();
+        renderStudentView();
+        document.getElementById("sync-badge").textContent = "☁️ محدث تلقائياً (" + getVisibleSheetItems().length + " عنصر)";
+      }
+    };
+
+    // جدول إدارة وحذف جميع العناصر (المحلية + Google Sheet)
+    function renderAdminItemsTable() {
+      const tbody = document.getElementById("adm-items-tbody");
+      const fType = document.getElementById("adm-filter-type").value;
+      const fGrade = document.getElementById("adm-filter-grade").value;
+
+      const allCombined = [...customItems, ...getVisibleSheetItems()].filter(item => {
+        const matchT = fType === "الكل" || item.type.includes(fType);
+        const matchG = fGrade === "الكل" || item.grade === fGrade;
+        return matchT && matchG;
+      });
+
+      tbody.innerHTML = "";
+      if (allCombined.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:1.2rem">لا توجد مواد أو ملخصات أو اختبارات مطابقة للعرض حالياً.</td></tr>';
+        return;
+      }
+
+      allCombined.forEach((item, idx) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${idx + 1}</td><td><span class="badge">${item.type}</span></td><td>${item.grade}</td><td><strong>${item.title}</strong></td>`;
+
+        const tdNum = document.createElement("td");
+        tdNum.textContent = String(idx + 1);
+        tr.appendChild(tdNum);
+
+        const tdType = document.createElement("td");
+        const spType = document.createElement("span");
+        spType.className = "badge";
+        spType.textContent = item.type;
+        tdType.appendChild(spType);
+        tr.appendChild(tdType);
+
+        const tdGrade = document.createElement("td");
+        tdGrade.textContent = item.grade;
+        tr.appendChild(tdGrade);
+
+        const tdTitle = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = item.title;
+        tdTitle.appendChild(strong);
+        tr.appendChild(tdTitle);
+
+        const tdSrc = document.createElement("td");
+        const spSrc = document.createElement("span");
+        spSrc.className = "badge " + (item.source === "local" ? "badge-local" : "badge-sheet");
+        spSrc.textContent = item.source === "local" ? "إضافة يدوية" : "Google Sheet";
+        tdSrc.appendChild(spSrc);
+        tr.appendChild(tdSrc);
+
         const tdDel = document.createElement("td");
         const btnDel = document.createElement("button");
         btnDel.type = "button";
@@ -1101,15 +1268,11 @@
         btnDel.style.background = "var(--err)";
         btnDel.textContent = "🗑️ حذف";
         btnDel.onclick = function () {
-          if (confirm("هل تريد حذف هذا العنصر؟")) {
-            customItems.splice(idx, 1);
-            persistAllToBrowser();
-            renderAdminItemsTable();
-            renderStudentView();
-          }
+          deleteAnyItem(item);
         };
         tdDel.appendChild(btnDel);
         tr.appendChild(tdDel);
+
         tbody.appendChild(tr);
       });
     }
@@ -1122,7 +1285,7 @@
       alert("تم حفظ رابط Google Sheet وتحديث البيانات!");
     };
 
-    // الرد على أسئلة الطلاب من لوحة المعلم
+    // الرد على أسئلة الطلاب أو حذفها من لوحة المعلم
     function renderAdminQA() {
       const container = document.getElementById("adm-qa-container");
       container.innerHTML = "";
@@ -1130,12 +1293,18 @@
         container.innerHTML = '<p style="color:#64748b">لا توجد أسئلة من الطلاب حتى الآن.</p>';
         return;
       }
-      qaItems.forEach((item, idx) => {
+      qaItems.forEach((item) => {
         const box = document.createElement("div");
         box.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;background:#f8fafc";
 
         const info = document.createElement("div");
-        info.innerHTML = `<strong>👤 ${item.student} (${item.grade}):</strong> <p style="margin:4px 0;color:#0f172a">${item.question}</p>`;
+        const headerStrong = document.createElement("strong");
+        headerStrong.textContent = "👤 " + item.student + " (" + item.grade + "):";
+        const qText = document.createElement("p");
+        qText.style.cssText = "margin:4px 0;color:#0f172a";
+        qText.textContent = item.question;
+        info.appendChild(headerStrong);
+        info.appendChild(qText);
         box.appendChild(info);
 
         const ansInp = document.createElement("input");
@@ -1147,7 +1316,7 @@
         box.appendChild(ansInp);
 
         const btnRow = document.createElement("div");
-        btnRow.style.cssText = "display:flex;gap:8px";
+        btnRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
 
         const btnSaveAns = document.createElement("button");
         btnSaveAns.type = "button";
@@ -1155,7 +1324,7 @@
         btnSaveAns.style.background = "var(--ok)";
         btnSaveAns.textContent = "✅ حفظ ونشر الإجابة";
         btnSaveAns.onclick = function () {
-          qaItems[idx].answer = ansInp.value.trim();
+          item.answer = ansInp.value.trim();
           persistAllToBrowser();
           renderQABoard();
           alert("تم نشر الإجابة في صفحة الطلاب وحفظها تلقائياً!");
@@ -1168,12 +1337,7 @@
         btnDelQ.style.background = "var(--err)";
         btnDelQ.textContent = "🗑️ حذف السؤال";
         btnDelQ.onclick = function () {
-          if (confirm("حذف هذا السؤال؟")) {
-            qaItems.splice(idx, 1);
-            persistAllToBrowser();
-            renderAdminQA();
-            renderQABoard();
-          }
+          deleteQuestionById(item.id);
         };
         btnRow.appendChild(btnDelQ);
 
@@ -1193,6 +1357,7 @@
       const newState = {
         sheetCsvUrl: sheetCsvUrl,
         customItems: customItems,
+        hiddenSheetKeys: hiddenSheetKeys,
         qaItems: qaItems
       };
 
