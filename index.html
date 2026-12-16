@@ -1007,7 +1007,8 @@ document.addEventListener('click', function(e) {
     const href = link.getAttribute('href') || '';
     const isFile = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|txt|png|jpg|jpeg)$/i.test(href) 
                    || link.hasAttribute('download') 
-                   || href.includes('https://google.com')
+                   || href.includes('drive')
+                   || href.includes('docs')
                    || href.startsWith('blob:')
                    || href.startsWith('data:');
 
@@ -1017,4 +1018,4 @@ document.addEventListener('click', function(e) {
     }
 }, true);
 </script>
-</body><chatgpt-sidebar data-rendered="true" data-gpts-theme="light"></chatgpt-sidebar></html>
+</body></html>
