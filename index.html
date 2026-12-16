@@ -999,5 +999,22 @@ document.getElementById("content-section").classList.remove("active");
 
     initData();
   </script>
+<script>
+document.addEventListener('click', function(e) {
+    const link = e.target.closest('a');
+    if (!link) return;
+    
+    const href = link.getAttribute('href') || '';
+    const isFile = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|txt|png|jpg|jpeg)$/i.test(href) 
+                   || link.hasAttribute('download') 
+                   || href.includes('https://google.com')
+                   || href.startsWith('blob:')
+                   || href.startsWith('data:');
 
+    if (isFile) {
+        e.preventDefault();
+        window.open(href, '_system');
+    }
+}, true);
+</script>
 </body><chatgpt-sidebar data-rendered="true" data-gpts-theme="light"></chatgpt-sidebar></html>
