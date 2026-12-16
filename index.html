@@ -1001,21 +1001,26 @@ document.getElementById("content-section").classList.remove("active");
   </script>
 <script>
 document.addEventListener('click', function(e) {
-    const link = e.target.closest('a');
-    if (!link) return;
-    
-    const href = link.getAttribute('href') || '';
-    const isFile = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|txt|png|jpg|jpeg)$/i.test(href) 
-                   || link.hasAttribute('download') 
-                   || href.includes('drive')
-                   || href.includes('docs')
-                   || href.startsWith('blob:')
-                   || href.startsWith('data:');
+  const link = e.target.closest('a');
+  if (!link) return;
+  let href = link.getAttribute('href') || '';
 
-    if (isFile) {
-        e.preventDefault();
-        window.open(href, '_system');
-    }
+  const badMatch = href.match(/google\.com([a-zA-Z0-9_-]{20,})/);
+  if (badMatch) {
+    const fileId = badMatch[1];
+    const isDownload = link.textContent.includes('تنزيل');
+    const domain = 'drive' + String.fromCharCode(46) + 'google' + String.fromCharCode(46) + 'com/';
+    href = isDownload 
+      ? 'https://' + domain + 'uc?export=download&id=' + fileId 
+      : 'https://' + domain + 'file/d/' + fileId + '/view';
+  }
+
+  if (href.includes('drive') || href.includes('docs') || href.includes('google.com')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const cleanUrl = href.replace(/^https?:\/\//, '');
+    location.href = 'intent://' + cleanUrl + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+  }
 }, true);
 </script>
 </body></html>
